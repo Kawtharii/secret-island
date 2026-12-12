@@ -1,0 +1,171 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — "رحلة إلى جزيرة السر" (Secret Island)
+// ===============================================================
+//
+// Access Model:
+//   Explicitly configured for anonymous browser party-game access
+//   (no Firebase Auth required; optional Auth tokens supported).
+//   Because clients join without login, security relies on strict
+//   default-deny path scoping, immutable chat logs, strict field
+//   allowlisting (hasOnly), strict CEL type checks, range checks,
+//   and tight string/map size bounds to prevent schema pollution
+//   and resource-exhaustion (1MB payload) attacks.
+//   No PII (emails, phone numbers, secrets) should be stored here.
+//
+// 1. Document: team/state
+//    Fields:
+//      - solved: map (optional on partial merge-create, keys strictly "1".."6")
+//          Each entry solved["1".."6"] is a map with required fields:
+//            - by: string (required, 1..32 chars)
+//            - at: number | timestamp (required, non-negative)
+//            - sk: bool (required)
+//      - revealed: bool (optional on partial merge-create)
+//      - updatedAt: timestamp (optional on partial merge-create)
+//      * At least one of solved or revealed must be present.
+//
+// 2. Collection: players/{playerId}
+//    Document ID: playerId (1..64 chars)
+//    Fields (all required):
+//      - nick: string (required, 1..32 chars)
+//      - stage: int (required, 0..6)
+//      - at: number | timestamp (required, non-negative)
+//
+// 3. Collection: msgs/{msgId}
+//    Document ID: msgId (1..64 chars)
+//    Fields (all required, immutable once created):
+//      - nick: string (required, 1..32 chars)
+//      - text: string (required, 1..140 chars)
+//      - sys: bool (required)
+//      - at: number | timestamp (required, non-negative)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Optional auth helper (kept available if Auth is enabled later)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Validate that the map contains only allowed keys
+    function hasOnlyAllowedFields(data, allowedKeys) {
+      return data.keys().hasOnly(allowedKeys);
+    }
+
+    // Validate that the map contains all required keys
+    function hasRequiredFields(data, requiredKeys) {
+      return data.keys().hasAll(requiredKeys);
+    }
+
+    // Validate a string field has length within [minLen, maxLen]
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate document ID length to prevent oversized path keys
+    function isValidDocId(docId) {
+      return docId is string && docId.size() >= 1 && docId.size() <= 64;
+    }
+
+    // Validate 'at' field: Firestore timestamp or non-negative epoch number
+    // Upper bound (~year 2286 in ms) also guards against NaN and Infinity.
+    function isValidAt(val) {
+      return val is timestamp ||
+             (val is number && val >= 0 && val <= 9999999999999);
+    }
+
+    // Validate a single solved-stage entry map: { by, at, sk }
+    function isValidSolvedEntry(entry) {
+      return entry is map &&
+             hasOnlyAllowedFields(entry, ['by', 'at', 'sk']) &&
+             hasRequiredFields(entry, ['by', 'at', 'sk']) &&
+             isValidString(entry.by, 1, 32) &&
+             isValidAt(entry.at) &&
+             entry.sk is bool;
+    }
+
+    // Validate the 'solved' map: only keys "1".."6", each a valid entry
+    function isValidSolvedMap(solved) {
+      return solved is map &&
+             solved.keys().hasOnly(['1', '2', '3', '4', '5', '6']) &&
+             (!('1' in solved) || isValidSolvedEntry(solved['1'])) &&
+             (!('2' in solved) || isValidSolvedEntry(solved['2'])) &&
+             (!('3' in solved) || isValidSolvedEntry(solved['3'])) &&
+             (!('4' in solved) || isValidSolvedEntry(solved['4'])) &&
+             (!('5' in solved) || isValidSolvedEntry(solved['5'])) &&
+             (!('6' in solved) || isValidSolvedEntry(solved['6']));
+    }
+
+    // ===============================================================
+    // Domain Validators (Called on both create and update)
+    // ===============================================================
+
+    // Validate team/state document payload
+    function isValidTeamState(data) {
+      return hasOnlyAllowedFields(data, ['solved', 'revealed', 'updatedAt']) &&
+             data.keys().hasAny(['solved', 'revealed']) &&
+             (!('solved' in data) || isValidSolvedMap(data.solved)) &&
+             (!('revealed' in data) || data.revealed is bool) &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Validate players/{playerId} document payload
+    function isValidPlayer(data) {
+      return hasOnlyAllowedFields(data, ['nick', 'stage', 'at']) &&
+             hasRequiredFields(data, ['nick', 'stage', 'at']) &&
+             isValidString(data.nick, 1, 32) &&
+             data.stage is int && data.stage >= 0 && data.stage <= 6 &&
+             isValidAt(data.at);
+    }
+
+    // Validate msgs/{msgId} document payload
+    function isValidMessage(data) {
+      return hasOnlyAllowedFields(data, ['nick', 'text', 'sys', 'at']) &&
+             hasRequiredFields(data, ['nick', 'text', 'sys', 'at']) &&
+             isValidString(data.nick, 1, 32) &&
+             isValidString(data.text, 1, 140) &&
+             data.sys is bool &&
+             isValidAt(data.at);
+    }
+
+    // ===============================================================
+    // Collection & Document Rules
+    // ===============================================================
+
+    // Shared team progress state (single document: team/state)
+    match /team/state {
+      allow read: if true;
+      allow create, update: if isValidTeamState(request.resource.data);
+      allow delete: if true;
+    }
+
+    // Active players list (players/{playerId})
+    match /players/{playerId} {
+      allow read: if true;
+      allow create, update: if isValidDocId(playerId) &&
+                               isValidPlayer(request.resource.data);
+      allow delete: if isValidDocId(playerId);
+    }
+
+    // Team chat & system activity feed (msgs/{msgId}, immutable after create)
+    match /msgs/{msgId} {
+      allow read: if true;
+      allow create: if isValidDocId(msgId) &&
+                       isValidMessage(request.resource.data);
+      allow update: if false;
+      allow delete: if isValidDocId(msgId);
+    }
+
+    // Default deny for all other collections, documents, and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
