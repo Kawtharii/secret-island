@@ -1,0 +1,4175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf3e4">
+  <title>رحلة إلى جزيرة السر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf3e4;
+      --bg-grad: linear-gradient(180deg, #fdf7eb 0%, #f7ebd4 100%);
+      --surface: #fffaf0;
+      --surface-2: #f4e6cb;
+      --border: #e1cda5;
+      --text: #2b1d16;
+      --text-muted: #6c5345;
+      --primary: #f2b84b;
+      --primary-hover: #e5a835;
+      --primary-ink: #2b1d16;
+      --accent: #c4502b;
+      --accent-soft: rgba(196, 80, 43, 0.13);
+      --success: #2f7a55;
+      --success-soft: rgba(47, 122, 85, 0.14);
+      --danger: #b83227;
+      --danger-soft: rgba(184, 50, 39, 0.13);
+      --shadow: 0 8px 24px rgba(43, 29, 22, 0.08);
+      --shadow-sm: 0 3px 10px rgba(43, 29, 22, 0.07);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --sky-top: #fde7c8;
+      --sky-bot: #f9cca0;
+      --sea-top: #e87a38;
+      --sea-bot: #c4502b;
+      --cloud: #fffaf0;
+      --tree: #3c6e47;
+      --trunk: #6f4528;
+      --sand-isle: #e3b23c;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1b1410;
+      --bg-grad: linear-gradient(180deg, #1b1410 0%, #231914 100%);
+      --surface: #271d17;
+      --surface-2: #34261e;
+      --border: #4e392d;
+      --text: #f7ecda;
+      --text-muted: #c8b29c;
+      --primary: #f2b84b;
+      --primary-hover: #f7c76b;
+      --primary-ink: #241710;
+      --accent: #d9653b;
+      --accent-soft: rgba(217, 101, 59, 0.2);
+      --success: #45a071;
+      --success-soft: rgba(69, 160, 113, 0.2);
+      --danger: #e05a47;
+      --danger-soft: rgba(224, 90, 71, 0.2);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+      --sky-top: #2c1e16;
+      --sky-bot: #4a2a1a;
+      --sea-top: #9e4220;
+      --sea-bot: #6c2814;
+      --cloud: #5e3e2c;
+      --tree: #386342;
+      --trunk: #4e2f1c;
+      --sand-isle: #b8872c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Lalezar', 'Tajawal', sans-serif;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 10px 14px 36px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-controls {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .icon-pill {
+      pointer-events: auto;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(251, 243, 228, 0.88);
+      border: 1px solid var(--border);
+      color: #2b1d16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(4px);
+    }
+
+    [data-theme="dark"] .icon-pill {
+      background: rgba(39, 29, 23, 0.86);
+      color: var(--text);
+    }
+
+    .hero-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .balloon-group {
+      animation: floatBalloon 4.5s ease-in-out infinite;
+      transform-origin: 210px 65px;
+    }
+
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+
+    .hero-body {
+      padding: 12px 16px 16px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      margin: 4px 0 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .progress-seg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .progress-seg.done {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .progress-seg.active {
+      background: var(--primary);
+      border-color: var(--primary-hover);
+    }
+
+    /* Status & Alerts */
+    .conn-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .conn-banner.error {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .conn-banner.live {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .stage-alert {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 4px 0 #c98f22;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fffaf0;
+      box-shadow: 0 4px 0 #8d3518;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fffaf0;
+      box-shadow: 0 4px 0 #1f543a;
+    }
+
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fffaf0;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+    }
+
+    /* Join Screen */
+    .join-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+      padding: 22px 18px;
+    }
+
+    /* Map Screen */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bag-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .bag-slot {
+      background: var(--surface-2);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      transition: all 0.25s ease;
+    }
+
+    .bag-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bag-letter {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .bag-q {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 26px;
+      color: var(--text-muted);
+    }
+
+    .jar-order-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+    }
+
+    .jar-order-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+
+    .jar-order-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .jar-order-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .islands-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .island-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .island-card.unlocked {
+      border-color: var(--primary);
+    }
+
+    .island-card.solved {
+      border-color: var(--success);
+    }
+
+    .island-card.locked {
+      opacity: 0.68;
+    }
+
+    .island-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lalezar', sans-serif;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .island-card.solved .island-num {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .island-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .island-name {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .island-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .island-cta {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .island-cta.play {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .island-cta.replay {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .island-cta.locked {
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    /* Team Board */
+    .players-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .player-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .chat-box {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    .chat-msg.sys {
+      background: var(--accent-soft);
+      border-color: transparent;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .chat-nick {
+      font-weight: 800;
+      color: var(--accent);
+      margin-left: 6px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Stage Screen */
+    .stage-topbar {
+      position: sticky;
+      top: 6px;
+      z-index: 20;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-topbar-title {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 20px;
+      color: var(--accent);
+      text-align: center;
+      flex: 1;
+    }
+
+    .stage-story {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 4px 0 8px;
+    }
+
+    .stage-instructions {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-right: 4px solid var(--primary);
+    }
+
+    /* Hints & Skip */
+    .hints-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .hint-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Stage 1: Dark Room */
+    .attic-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #231812;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .attic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    .attic-dark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 55px at var(--fx, -120px) var(--fy, -120px),
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.25) 65%,
+        rgba(8, 5, 3, 0.98) 100%
+      );
+      transition: opacity 0.9s ease;
+    }
+
+    .attic-wrap.lit .attic-dark {
+      opacity: 0;
+    }
+
+    .attic-hit {
+      cursor: pointer;
+    }
+
+    .attic-found-ring {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .attic-item.found .attic-found-ring {
+      opacity: 1;
+    }
+
+    .attic-frame-letter {
+      opacity: 0;
+      transition: opacity 0.8s ease 0.3s;
+      font-family: 'Lalezar', sans-serif;
+      font-size: 32px;
+      fill: #c4502b;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .attic-wrap.lit .attic-frame-letter {
+      opacity: 1;
+    }
+
+    .items-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .item-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .item-pill.found {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Stage 2: Memory Bells */
+    .bells-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bells-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .bells-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      perspective: 700px;
+    }
+
+    .bell-btn {
+      min-height: 112px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fffaf0;
+      font-weight: 800;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease, filter 0.14s ease, box-shadow 0.14s ease, opacity 0.4s ease;
+      position: relative;
+    }
+
+    .bell-btn.lit {
+      filter: brightness(1.38);
+      transform: scale(1.04);
+      box-shadow: 0 0 0 5px rgba(255, 250, 240, 0.78), 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .bells-grid.won .bell-btn {
+      transform: rotateY(180deg) scale(0.88);
+      opacity: 0.22;
+    }
+
+    .bells-win-letter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lalezar', sans-serif;
+      font-size: 92px;
+      color: var(--accent);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.45s ease;
+    }
+
+    .bells-grid.won .bells-win-letter {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stage 3: Fog Maze */
+    .maze-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .maze-canvas {
+      width: 100%;
+      max-width: 342px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      touch-action: none;
+      display: block;
+      background: #2b1d16;
+    }
+
+    .maze-stats {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .dpad {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(2, 52px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dpad-btn {
+      min-width: 56px;
+      min-height: 52px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .dpad-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    /* Stage 4: Market Scale */
+    .scale-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--surface-2);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .scale-beam {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 180px 66px;
+    }
+
+    .weight-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .weight-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px;
+    }
+
+    .weight-btn.primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: var(--primary-hover);
+    }
+
+    .pan-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      min-height: 46px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      align-items: center;
+    }
+
+    .pan-token {
+      min-height: 44px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffaf0;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notes-list {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .abjad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .abjad-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      font-weight: 800;
+    }
+
+    .abjad-btn span:first-child {
+      font-size: 18px;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .abjad-btn span:last-child {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .abjad-btn.correct {
+      background: var(--success);
+      color: #fffaf0;
+      border-color: var(--success);
+    }
+
+    .abjad-btn.correct span {
+      color: #fffaf0;
+    }
+
+    /* Stage 5: Jars */
+    .jars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .jar-slot {
+      min-height: 108px;
+      border-radius: 16px 16px 22px 22px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      position: relative;
+    }
+
+    .jar-slot.filled {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .jar-num {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .symbol-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .sym-choice {
+      min-height: 70px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sym-choice.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .sym-choice.used {
+      opacity: 0.45;
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .rule-item {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .rule-item.pass {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .rule-item.fail {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Stage 6: Cylinder Lock */
+    .chest-box {
+      background: linear-gradient(180deg, #7f4e2d 0%, #5c351c 100%);
+      border: 3px solid #3c2110;
+      border-radius: 20px;
+      padding: 14px 10px;
+      color: #fffaf0;
+      box-shadow: var(--shadow);
+    }
+
+    .cylinders-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cyl-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cyl-idx {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 16px;
+      color: #f2b84b;
+    }
+
+    .cyl-arrow {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(242, 184, 75, 0.45);
+      color: #fffaf0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cyl-window {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 12px;
+      background: #fbf3e4;
+      border: 2px solid #d49622;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-slot {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 12px;
+      background: rgba(255, 250, 240, 0.12);
+      border: 2px dashed #f2b84b;
+      color: #fffaf0;
+      font-family: 'Lalezar', sans-serif;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-slot.filled {
+      background: #f2b84b;
+      color: #2b1d16;
+      border-style: solid;
+    }
+
+    .bag-tiles-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bag-tile {
+      min-height: 76px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px;
+    }
+
+    .bag-tile.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .bag-tile.used {
+      opacity: 0.4;
+    }
+
+    .shake {
+      animation: shakeAnim 0.42s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 12, 8, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .prize-big-letter {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 74px;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    /* Reveal Screen */
+    .reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: radial-gradient(circle at center, #332218 0%, #1b1410 75%);
+      color: #fbf3e4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .reveal-confetti {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .reveal-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .reveal-lead {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f2b84b;
+    }
+
+    .reveal-drops {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      min-height: 82px;
+      align-items: center;
+    }
+
+    .reveal-drop-char {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 56px;
+      color: #fbf3e4;
+      opacity: 0;
+      transform: translateY(-48px) scale(0.7);
+      animation: dropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes dropIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-word {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 92px;
+      line-height: 1.05;
+      color: #f2b84b;
+      text-shadow: 0 6px 28px rgba(242, 184, 75, 0.42);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-word.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .reveal-congrats {
+      font-family: 'Lalezar', sans-serif;
+      font-size: 36px;
+      color: #45a071;
+      opacity: 0;
+      transition: opacity 0.6s ease 0.2s;
+    }
+
+    .reveal-congrats.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .org-trigger {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+    }
+
+    .feedback-msg {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .feedback-msg.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .feedback-msg.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .balloon-group, .shake, .reveal-drop-char {
+        animation: none !important;
+      }
+      .reveal-drop-char {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-word, .reveal-congrats, .attic-dark, .scale-beam, .bell-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <!-- Hero Header -->
+    <header class="hero-card">
+      <div class="hero-controls">
+        <button class="icon-pill" id="themeToggleBtn" type="button" aria-label="تبديل الوضع الليلي">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="themeLabel">ليلي</span>
+        </button>
+        <div class="icon-pill hidden" id="playerBadge"></div>
+      </div>
+
+      <svg class="hero-svg" viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="منطاد فوق البحر والجزر">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sky-top)"/>
+            <stop offset="100%" stop-color="var(--sky-bot)"/>
+          </linearGradient>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sea-top)"/>
+            <stop offset="100%" stop-color="var(--sea-bot)"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="155" fill="url(#skyG)"/>
+        <!-- Sun -->
+        <circle cx="348" cy="36" r="20" fill="#f2b84b" opacity="0.85"/>
+        <!-- Clouds -->
+        <g fill="var(--cloud)" opacity="0.9">
+          <ellipse cx="78" cy="36" rx="26" ry="11"/>
+          <ellipse cx="94" cy="32" rx="18" ry="12"/>
+          <ellipse cx="62" cy="38" rx="16" ry="9"/>
+          <ellipse cx="322" cy="54" rx="24" ry="10"/>
+          <ellipse cx="338" cy="50" rx="16" ry="11"/>
+        </g>
+        <!-- Small islands -->
+        <g>
+          <path d="M18 118 Q52 95 88 118 Z" fill="var(--sand-isle)"/>
+          <rect x="48" y="88" width="5" height="18" rx="2" fill="var(--trunk)"/>
+          <circle cx="50" cy="83" r="11" fill="var(--tree)"/>
+          <circle cx="42" cy="89" r="8" fill="var(--tree)"/>
+          <circle cx="58" cy="89" r="8" fill="var(--tree)"/>
+        </g>
+        <g>
+          <path d="M318 120 Q360 94 402 120 Z" fill="var(--sand-isle)"/>
+          <rect x="357" y="86" width="5" height="20" rx="2" fill="var(--trunk)"/>
+          <circle cx="360" cy="81" r="12" fill="var(--tree)"/>
+          <circle cx="351" cy="87" r="8" fill="var(--tree)"/>
+          <circle cx="369" cy="87" r="8" fill="var(--tree)"/>
+        </g>
+        <!-- Orange sea -->
+        <path d="M0 118 Q55 112 110 118 T220 118 T330 118 T420 118 L420 155 L0 155 Z" fill="url(#seaG)"/>
+        <path d="M25 132 Q55 128 85 132 M160 138 Q195 134 230 138 M290 130 Q325 126 360 130" stroke="#fbf3e4" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.45"/>
+        <!-- Hot air balloon with terracotta and cream stripes -->
+        <g class="balloon-group">
+          <line x1="196" y1="82" x2="201" y2="96" stroke="#6f4528" stroke-width="1.6"/>
+          <line x1="224" y1="82" x2="219" y2="96" stroke="#6f4528" stroke-width="1.6"/>
+          <line x1="210" y1="84" x2="210" y2="96" stroke="#6f4528" stroke-width="1.6"/>
+          <rect x="199" y="96" width="22" height="14" rx="3" fill="#8b552e" stroke="#4a2c16" stroke-width="1.5"/>
+          <path d="M210 16 C236 16 244 44 232 66 C225 78 218 84 210 84 C202 84 195 78 188 66 C176 44 184 16 210 16 Z" fill="#c4502b" stroke="#6f2814" stroke-width="1.5"/>
+          <path d="M210 16 C224 18 228 45 221 67 C217 78 213 84 210 84 C207 84 203 78 199 67 C192 45 196 18 210 16 Z" fill="#fbf3e4"/>
+          <path d="M210 16 C216 20 218 46 215 68 C213 78 211 84 210 84 C209 84 207 78 205 68 C202 46 204 20 210 16 Z" fill="#c4502b"/>
+          <rect x="197" y="81" width="26" height="4" rx="2" fill="#f2b84b"/>
+        </g>
+      </svg>
+
+      <div class="hero-body">
+        <h1 class="hero-title">رحلة إلى جزيرة السر</h1>
+        <p class="hero-sub">ست جزر، وأربعة حروف، وكلمة واحدة في النهاية</p>
+        <div class="progress-segments" id="progressBar" aria-label="تقدم الرحلة">
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Connection Status Banner -->
+    <div class="conn-banner hidden" id="connBanner">
+      <span id="connText"></span>
+      <button class="btn-soft hidden" id="retryConnBtn" type="button" style="min-height:36px;padding:4px 10px;border-radius:10px;font-size:13px;">إعادة المحاولة</button>
+    </div>
+
+    <!-- Screen 1: Join -->
+    <section class="card join-box" id="joinScreen">
+      <h2 class="card-title" style="font-size:26px;">أهلًا بكِ على متن المنطاد</h2>
+      <p style="margin:0;color:var(--text-muted);">
+        انضمي إلى صديقاتك في رحلة جماعية عبر ست جزر غامضة. اجمعن الحروف والرموز، واكشفن كلمة السر معًا في الجزيرة الأخيرة!
+      </p>
+      <form id="joinForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input
+          type="text"
+          id="nickInput"
+          class="input-field"
+          placeholder="اكتبي اسمكِ هنا..."
+          maxlength="24"
+          required
+          autocomplete="nickname"
+        >
+        <button class="btn btn-primary btn-full" type="submit">انطلقي</button>
+      </form>
+      <div class="feedback-msg error hidden" id="joinError"></div>
+    </section>
+
+    <!-- Screen 2: Map -->
+    <main class="hidden" id="mapScreen" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Team Bag -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="card-title">حقيبة الفريق</h2>
+          <span id="bagCountLabel" style="font-size:13px;font-weight:700;color:var(--text-muted);">0 / 4</span>
+        </div>
+        <div class="bag-grid" id="bagGrid"></div>
+        <div class="jar-order-banner hidden" id="mapJarOrder">
+          <div class="jar-order-title">ترتيب الجِرار (من اليمين إلى اليسار):</div>
+          <div class="jar-order-row" id="mapJarOrderRow"></div>
+        </div>
+      </section>
+
+      <!-- Islands List -->
+      <section class="card">
+        <h2 class="card-title">خريطة الجزر الست</h2>
+        <div class="islands-list" id="islandsList"></div>
+      </section>
+
+      <!-- Team Board -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="card-title">لوحة الفريق</h2>
+          <span id="playersCountLabel" style="font-size:13px;font-weight:700;color:var(--text-muted);"></span>
+        </div>
+        <div class="players-chips" id="playersList"></div>
+        <div class="chat-box" id="chatBox" aria-live="polite"></div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" class="input-field" placeholder="اكتبي رسالة للفريق..." maxlength="140">
+          <button class="btn btn-accent" type="submit" style="flex-shrink:0;">أرسلي</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Screen 3: Stage -->
+    <section class="hidden" id="stageScreen" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="stage-topbar">
+        <button class="btn btn-soft" id="backToMapBtn" type="button" style="min-height:44px;padding:6px 12px;">الخريطة</button>
+        <div class="stage-topbar-title" id="stageIslandName"></div>
+        <button class="btn btn-accent hidden" id="orgStageSkipBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:13px;">تخطي (للتجربة)</button>
+      </div>
+
+      <div class="stage-alert hidden" id="stageSolvedElsewhereAlert">
+        <span id="stageSolvedElsewhereText"></span>
+        <button class="btn btn-accent btn-full" id="alertReturnMapBtn" type="button">العودة إلى الخريطة</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" id="stageGameTitle"></h2>
+        <p class="stage-story" id="stageStory"></p>
+        <div class="stage-instructions" id="stageInstructions"></div>
+        <div id="stageGameMount" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card hints-panel">
+        <div class="hint-btn-row">
+          <button class="btn btn-soft" id="hint1Btn" type="button" disabled></button>
+          <button class="btn btn-soft" id="hint2Btn" type="button" disabled></button>
+        </div>
+        <div class="hint-box hidden" id="hint1Box"></div>
+        <div class="hint-box hidden" id="hint2Box"></div>
+        <button class="btn btn-primary btn-full hidden" id="playerSkipBtn" type="button">تجاوزي المرحلة</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <button class="org-trigger" id="openOrgModalBtn" type="button">أدوات المنظِّمة</button>
+    </footer>
+  </div>
+
+  <!-- Prize Modal -->
+  <div class="modal-backdrop hidden" id="prizeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="card-title" style="font-size:26px;" id="prizeTitle">أحسنتِ!</h2>
+      <div id="prizeBody" style="display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
+      <button class="btn btn-primary btn-full" id="closePrizeBtn" type="button">متابعة إلى الخريطة</button>
+    </div>
+  </div>
+
+  <!-- Organizer Modal -->
+  <div class="modal-backdrop hidden" id="orgModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:right;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="card-title">أدوات المنظِّمة</h2>
+        <button class="btn btn-soft" id="closeOrgModalBtn" type="button" style="min-height:44px;">إغلاق</button>
+      </div>
+
+      <div id="orgLoginPane" style="display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0;font-size:14px;color:var(--text-muted);">أدخلي كلمة مرور المنظِّمة لتفعيل أدوات التجربة وإدارة الفريق (الافتراضية: 2026).</p>
+        <input type="password" id="orgPassInput" class="input-field" placeholder="كلمة المرور">
+        <button class="btn btn-primary btn-full" id="orgLoginBtn" type="button">دخول المنظِّمة</button>
+        <div class="feedback-msg error hidden" id="orgLoginErr"></div>
+      </div>
+
+      <div id="orgToolsPane" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="feedback-msg ok">وضع المنظِّمة مفعّل: سيظهر زر «تخطي (للتجربة)» داخل كل جزيرة.</div>
+        <button class="btn btn-danger btn-full" id="orgResetBtn" type="button">مسح تقدم الفريق</button>
+        <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:4px 0;">
+        <details>
+          <summary style="font-weight:700;cursor:pointer;padding:6px 0;">إعدادات Firebase Firestore (اختياري)</summary>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">الصقي كائن إعدادات Firebase بصيغة JSON للربط الجماعي اللحظي:</p>
+            <textarea id="fbConfigTextarea" class="input-field" rows="4" dir="ltr" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary" id="saveFbConfigBtn" type="button" style="flex:1;">حفظ والربط</button>
+              <button class="btn btn-soft" id="clearFbConfigBtn" type="button">وضع فردي</button>
+            </div>
+          </div>
+        </details>
+        <button class="btn btn-soft btn-full" id="orgLogoutBtn" type="button">إغلاق وضع المنظِّمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reveal Overlay -->
+  <div class="reveal-overlay hidden" id="revealScreen" role="dialog" aria-modal="true">
+    <canvas class="reveal-confetti" id="confettiCanvas"></canvas>
+    <div class="reveal-content">
+      <div class="reveal-lead">كلمة السر هي</div>
+      <div class="reveal-drops" id="revealDrops"></div>
+      <div class="reveal-word" id="revealWord"></div>
+      <div class="reveal-congrats" id="revealCongrats">ألف مبروك!</div>
+      <button class="btn btn-primary" id="revealBackBtn" type="button" style="min-width:210px;margin-top:8px;">العودة إلى الخريطة</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. CONFIG & SECRET GENERATION (NO LITERAL SECRET LETTERS OR WORD)
+         ===================================================================== */
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: '',
+        authDomain: '',
+        projectId: '',
+        storageBucket: '',
+        messagingSenderId: '',
+        appId: ''
+      };
+
+      const ORGANIZER_PASS = '2026';
+
+      // Shifted character codes (+1000) -> [Island1, Island2, Island3, Island4]
+      const REWARD_CODES = [610, 585, 571, 605];
+      const REWARD_LETTERS = REWARD_CODES.map((c) => String.fromCharCode(c + 1000));
+      // Final symbol order: 1: star (Island 3), 2: feather (Island 4), 3: leaf (Island 1), 4: shell (Island 2)
+      const TARGET_SYMBOL_ORDER = ['star', 'feather', 'leaf', 'shell'];
+      const SYMBOL_TO_ISLAND_IDX = { leaf: 0, shell: 1, star: 2, feather: 3 };
+
+      function assembleSecretWord() {
+        return TARGET_SYMBOL_ORDER.map((sym) => REWARD_LETTERS[SYMBOL_TO_ISLAND_IDX[sym]]).join('');
+      }
+
+      // Abjad 28 letters encoded with +1000 offset so none of the 4 letters appear literally
+      const ABJAD_TABLE = [
+        [571, 1], [576, 2], [580, 3], [583, 4], [607, 5], [608, 6], [586, 7],
+        [581, 8], [591, 9], [610, 10], [603, 20], [604, 30], [605, 40], [606, 50],
+        [587, 60], [593, 70], [601, 80], [589, 90], [602, 100], [585, 200], [588, 300],
+        [578, 400], [579, 500], [582, 600], [584, 700], [590, 800], [592, 900], [594, 1000]
+      ].map(([code, val]) => ({ char: String.fromCharCode(code + 1000), val }));
+
+      const SYMBOLS_META = {
+        leaf: { id: 'leaf', name: 'ورقة شجر' },
+        shell: { id: 'shell', name: 'صدفة' },
+        star: { id: 'star', name: 'نجمة' },
+        feather: { id: 'feather', name: 'ريشة' }
+      };
+
+      const ISLANDS = [
+        {
+          id: 1,
+          name: 'جزيرة الفوانيس',
+          gameTitle: 'الغرفة المظلمة',
+          story: 'في أعلى المنارة القديمة علّية مظلمة تخبئ تذكار الرحلة الأول خلف الظلال.',
+          instructions: 'حرّكي إصبعك لإضاءة الغرفة بالمصباح وابحثي عن الأشياء الستة المخفية، ثم المسِي كل شيء تجدينه.',
+          symbol: 'leaf',
+          letterIdx: 0,
+          hints: [
+            'حرّكي إصبعك ببطء على أطراف الغرفة، فبعض الأشياء صغيرة جدًا.',
+            'الريشة على حافة السجادة، والبوصلة على الرف العلوي، والمفتاح خلف الصندوق.'
+          ]
+        },
+        {
+          id: 2,
+          name: 'جزيرة الأجراس',
+          gameTitle: 'أجراس الذاكرة',
+          story: 'تعلو هذه الجزيرة أربعة أجراس نحاسية رنانة لا تفتح بابتها إلا لمن تحفظ لحنها.',
+          instructions: 'اضغطي «ابدئي»، استمعي وراقبي تسلسل الأجراس ثم أعيديه بالترتيب عبر 6 جولات متتالية.',
+          symbol: 'shell',
+          letterIdx: 1,
+          hints: [
+            'رددي الألوان في سرك أثناء العرض.',
+            'الخطأ يعيد الجولة الحالية فقط، فلا تستعجلي.'
+          ]
+        },
+        {
+          id: 3,
+          name: 'جزيرة الضباب',
+          gameTitle: 'متاهة الضباب',
+          story: 'ضباب كثيف يلف الممرات الحجرية، ولا ينكشف إلا ما تخطين نحوه.',
+          instructions: 'تحركي من الزاوية العليا اليمنى إلى الضوء العسلي في الزاوية السفلى اليسرى بالأسهم أو السحب.',
+          symbol: 'star',
+          letterIdx: 2,
+          hints: [
+            'الضوء الأصفر في الزاوية هو المخرج.',
+            'إن وصلتِ إلى طريق مسدود ارجعي إلى آخر مفترق.'
+          ]
+        },
+        {
+          id: 4,
+          name: 'جزيرة السوق',
+          gameTitle: 'ميزان السوق القديم',
+          story: 'في السوق القديم، يزن البائع بضائعه بالأحجار المعدنية، والرقم الأخير يفتح سر الحرف.',
+          instructions: 'وازني الكفتين في الموازين الثلاثة بإضافة الأوزان، ثم اختاري من لوحة الأبجد الحرف الذي يساوي وزن البطيخة.',
+          symbol: 'feather',
+          letterIdx: 3,
+          hints: [
+            'البرتقالة نصف ما وضعتِ في الميزان الأول.',
+            'البرتقالة 5 والتفاحة 15. اجمعي ما في كفة الأوزان في الميزان الأخير.'
+          ]
+        },
+        {
+          id: 5,
+          name: 'جزيرة الجِرار',
+          gameTitle: 'رفوف الجِرار',
+          story: 'أربع جِرار فخارية مرقمة من اليمين إلى اليسار تنتظر الرموز بالترتيب الدقيق.',
+          instructions: 'اختاري رمزًا ثم المسِي الجرة لوضعه فيها (ولمس جرة ممتلئة يفرغها)، ثم تحققي من الشروط الأربعة.',
+          symbol: null,
+          letterIdx: null,
+          hints: [
+            'ابدئي بالصدفة: مكانها في أحد الطرفين فقط.',
+            'الصدفة في الجرة 4 والورقة في الجرة 3.'
+          ]
+        },
+        {
+          id: 6,
+          name: 'جزيرة السر',
+          gameTitle: 'القفل الأسطواني',
+          story: 'في نهاية الرحلة يستقر صندوق خشبي عتيق بأربع أسطوانات دوارة وخانات للحروف.',
+          instructions: 'اضبطي كل أسطوانة على رمزها حسب ترتيب الجِرار من اليمين، ثم ضعي تحت كل رمز حرفه المطابق.',
+          symbol: null,
+          letterIdx: null,
+          hints: [
+            'الأسطوانات مرقمة من اليمين مثل الجرار.',
+            '1 نجمة، 2 ريشة، 3 ورقة، 4 صدفة، ثم ضعي فوق كل رمز حرفه.'
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         2. SVG SYMBOL FACTORY (NO EMOJI)
+         ===================================================================== */
+      function createSymbolSVG(symId, size = 34) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 48 48');
+        svg.setAttribute('aria-hidden', 'true');
+
+        if (symId === 'leaf') {
+          svg.innerHTML =
+            '<path d="M10 38 C10 18 22 9 39 9 C39 26 30 38 10 38 Z" fill="#2f7a55" stroke="#1d4f36" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<path d="M9 39 L28 20 M20 28 L20 20 M24 24 L31 24" stroke="#d8f0df" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+        } else if (symId === 'shell') {
+          svg.innerHTML =
+            '<path d="M24 9 C13 9 7 18 9 29 L16 36 L32 36 L39 29 C41 18 35 9 24 9 Z" fill="#f4d8a8" stroke="#9e6234" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<rect x="17" y="36" width="14" height="5" rx="2.5" fill="#e3b23c" stroke="#9e6234" stroke-width="2"/>' +
+            '<path d="M24 10 L24 35 M17 13 L21 35 M31 13 L27 35 M11 20 L18 35 M37 20 L30 35" stroke="#b57440" stroke-width="1.8" stroke-linecap="round"/>';
+        } else if (symId === 'star') {
+          svg.innerHTML =
+            '<path d="M24 6 L29.4 17.1 L41.6 18.9 L32.8 27.5 L34.9 39.6 L24 33.9 L13.1 39.6 L15.2 27.5 L6.4 18.9 L18.6 17.1 Z" fill="#f2b84b" stroke="#9e6b12" stroke-width="2.2" stroke-linejoin="round"/>';
+        } else if (symId === 'feather') {
+          svg.innerHTML =
+            '<path d="M38 9 C24 11 14 20 12 34 L18 35 C28 33 36 24 38 9 Z" fill="#c4502b" stroke="#752910" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<path d="M9 40 L34 14 M22 26 L16 23 M27 21 L22 17" stroke="#fbf3e4" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+        }
+        return svg;
+      }
+
+      /* =====================================================================
+         3. STATE & STORAGE (SINGLE WRITE PER DOC QUEUE, NO WRITE IN RENDER)
+         ===================================================================== */
+      const LS_KEYS = {
+        nick: 'secret_island_nick',
+        pid: 'secret_island_pid',
+        joined: 'secret_island_joined_session',
+        theme: 'secret_island_theme',
+        org: 'secret_island_org',
+        fbConfig: 'secret_island_fb_config',
+        localState: 'secret_island_local_state',
+        localPlayers: 'secret_island_local_players',
+        localMsgs: 'secret_island_local_msgs'
+      };
+
+      const appState = {
+        nick: localStorage.getItem(LS_KEYS.nick) || '',
+        pid: localStorage.getItem(LS_KEYS.pid) || '',
+        joinedSession: localStorage.getItem(LS_KEYS.joined) === '1',
+        currentStage: 0, // 0 = map, 1..6 = islands
+        teamState: { solved: {}, revealed: false },
+        players: {},
+        msgs: [],
+        mode: 'local', // 'firebase' | 'local'
+        connStatus: 'init', // 'init' | 'connected' | 'timeout' | 'local'
+        isOrg: localStorage.getItem(LS_KEYS.org) === '1',
+        revealShownForCurrentTruth: false,
+        stageEnterTime: 0,
+        stageTimers: null,
+        stageCleanup: null,
+        hint1Open: false,
+        hint2Open: false,
+        lastSolvedSnapshot: {}
+      };
+
+      if (!appState.pid) {
+        appState.pid = 'p_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+        localStorage.setItem(LS_KEYS.pid, appState.pid);
+      }
+
+      // Per-document write queue (guarantees 1 write in flight per doc)
+      const writeQueues = new Map();
+      function enqueueDocWrite(docKey, taskFn) {
+        const prev = writeQueues.get(docKey) || Promise.resolve();
+        const next = prev
+          .catch(() => {})
+          .then(() => taskFn());
+        writeQueues.set(docKey, next);
+        return next;
+      }
+
+      /* =====================================================================
+         4. DATABASE LAYER (FIREBASE FIRESTORE WITH 10S TIMEOUT + LOCAL FALLBACK)
+         ===================================================================== */
+      let fbHandles = null; // { db, fs, unsubs: [] }
+
+      function getConfiguredFirebase() {
+        try {
+          const saved = localStorage.getItem(LS_KEYS.fbConfig);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          }
+        } catch (e) {}
+        if (DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId) {
+          return DEFAULT_FIREBASE_CONFIG;
+        }
+        return null;
+      }
+
+      function readLocalData() {
+        try {
+          const st = JSON.parse(localStorage.getItem(LS_KEYS.localState) || 'null');
+          const pl = JSON.parse(localStorage.getItem(LS_KEYS.localPlayers) || 'null');
+          const ms = JSON.parse(localStorage.getItem(LS_KEYS.localMsgs) || 'null');
+          appState.teamState = st && typeof st === 'object' ? { solved: st.solved || {}, revealed: !!st.revealed } : { solved: {}, revealed: false };
+          appState.players = pl && typeof pl === 'object' ? pl : {};
+          appState.msgs = Array.isArray(ms) ? ms.slice(-40) : [];
+        } catch (e) {
+          appState.teamState = { solved: {}, revealed: false };
+          appState.players = {};
+          appState.msgs = [];
+        }
+      }
+
+      function writeLocalState(nextState) {
+        localStorage.setItem(LS_KEYS.localState, JSON.stringify(nextState));
+      }
+
+      function writeLocalPlayers(nextPlayers) {
+        localStorage.setItem(LS_KEYS.localPlayers, JSON.stringify(nextPlayers));
+      }
+
+      function writeLocalMsgs(nextMsgs) {
+        localStorage.setItem(LS_KEYS.localMsgs, JSON.stringify(nextMsgs.slice(-40)));
+      }
+
+      function cleanupFirebaseListeners() {
+        if (fbHandles && Array.isArray(fbHandles.unsubs)) {
+          fbHandles.unsubs.forEach((u) => { try { u(); } catch (e) {} });
+        }
+        fbHandles = null;
+      }
+
+      async function initDatabase() {
+        cleanupFirebaseListeners();
+        const cfg = getConfiguredFirebase();
+        if (!cfg) {
+          appState.mode = 'local';
+          appState.connStatus = 'local';
+          readLocalData();
+          updateConnectionBanner();
+          onTeamStateChanged();
+          renderCurrentView();
+          return;
+        }
+
+        appState.connStatus = 'init';
+        updateConnectionBanner();
+
+        let timedOut = false;
+        let resolvedInitial = false;
+        const timeoutId = setTimeout(() => {
+          if (!resolvedInitial) {
+            timedOut = true;
+            cleanupFirebaseListeners();
+            appState.mode = 'local';
+            appState.connStatus = 'timeout';
+            readLocalData();
+            updateConnectionBanner();
+            onTeamStateChanged();
+            renderCurrentView();
+          }
+        }, 10000);
+
+        try {
+          const [appMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+          ]);
+
+          if (timedOut) return;
+
+          const existingApps = appMod.getApps();
+          const fbApp = existingApps.length ? existingApps[0] : appMod.initializeApp(cfg);
+          const db = fsMod.getFirestore(fbApp);
+
+          // Probe connection within the 10s window
+          const stateRef = fsMod.doc(db, 'team', 'state');
+          await fsMod.getDoc(stateRef);
+          if (timedOut) return;
+
+          resolvedInitial = true;
+          clearTimeout(timeoutId);
+          appState.mode = 'firebase';
+          appState.connStatus = 'connected';
+
+          const unsubs = [];
+
+          unsubs.push(fsMod.onSnapshot(stateRef, (snap) => {
+            const data = snap.exists() ? snap.data() : { solved: {}, revealed: false };
+            appState.teamState = {
+              solved: data.solved || {},
+              revealed: !!data.revealed
+            };
+            onTeamStateChanged();
+            renderCurrentView();
+          }, () => {
+            switchToTimeoutFallback();
+          }));
+
+          const playersRef = fsMod.collection(db, 'players');
+          unsubs.push(fsMod.onSnapshot(playersRef, (snap) => {
+            const map = {};
+            snap.forEach((docSnap) => {
+              map[docSnap.id] = docSnap.data();
+            });
+            appState.players = map;
+            renderCurrentView();
+          }));
+
+          const msgsQ = fsMod.query(
+            fsMod.collection(db, 'msgs'),
+            fsMod.orderBy('at', 'desc'),
+            fsMod.limit(40)
+          );
+          unsubs.push(fsMod.onSnapshot(msgsQ, (snap) => {
+            const list = [];
+            snap.forEach((docSnap) => {
+              list.push(docSnap.data());
+            });
+            list.sort((a, b) => (a.at || 0) - (b.at || 0));
+            appState.msgs = list.slice(-40);
+            renderCurrentView();
+          }));
+
+          fbHandles = { db, fs: fsMod, unsubs };
+          updateConnectionBanner();
+          if (appState.nick) {
+            await dbUpdatePlayerStage(appState.currentStage);
+          }
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (!timedOut) {
+            switchToTimeoutFallback();
+          }
+        }
+      }
+
+      function switchToTimeoutFallback() {
+        cleanupFirebaseListeners();
+        appState.mode = 'local';
+        appState.connStatus = 'timeout';
+        readLocalData();
+        updateConnectionBanner();
+        onTeamStateChanged();
+        renderCurrentView();
+      }
+
+      // Sync across tabs in local mode
+      window.addEventListener('storage', (e) => {
+        if (appState.mode !== 'local') return;
+        if (e.key === LS_KEYS.localState || e.key === LS_KEYS.localPlayers || e.key === LS_KEYS.localMsgs) {
+          readLocalData();
+          onTeamStateChanged();
+          renderCurrentView();
+        }
+      });
+
+      function dbUpdatePlayerStage(stageNum) {
+        if (!appState.nick) return Promise.resolve();
+        const payload = {
+          nick: appState.nick.slice(0, 24),
+          stage: stageNum,
+          at: Date.now()
+        };
+        return enqueueDocWrite('player:' + appState.pid, async () => {
+          if (appState.mode === 'firebase' && fbHandles) {
+            const { db, fs } = fbHandles;
+            await fs.setDoc(fs.doc(db, 'players', appState.pid), payload);
+          } else {
+            readLocalData();
+            appState.players[appState.pid] = payload;
+            writeLocalPlayers(appState.players);
+            renderCurrentView();
+          }
+        });
+      }
+
+      function dbSendMessage(text, isSys = false) {
+        const cleanText = String(text || '').trim().slice(0, 140);
+        if (!cleanText) return Promise.resolve();
+        const msg = {
+          nick: isSys ? 'النظام' : (appState.nick || 'لاعبة').slice(0, 24),
+          text: cleanText,
+          sys: !!isSys,
+          at: Date.now()
+        };
+        return enqueueDocWrite('msgs', async () => {
+          if (appState.mode === 'firebase' && fbHandles) {
+            const { db, fs } = fbHandles;
+            await fs.addDoc(fs.collection(db, 'msgs'), msg);
+          } else {
+            readLocalData();
+            appState.msgs.push(msg);
+            appState.msgs = appState.msgs.slice(-40);
+            writeLocalMsgs(appState.msgs);
+            renderCurrentView();
+          }
+        });
+      }
+
+      function dbSolveIsland(islandId, skipped = false) {
+        const key = String(islandId);
+        const byName = (appState.nick || 'لاعبة').slice(0, 24);
+        const entry = { by: byName, at: Date.now(), sk: !!skipped };
+        const isFinal = islandId === 6;
+
+        return enqueueDocWrite('team:state', async () => {
+          if (appState.mode === 'firebase' && fbHandles) {
+            const { db, fs } = fbHandles;
+            const ref = fs.doc(db, 'team', 'state');
+            await fs.runTransaction(db, async (tx) => {
+              const snap = await tx.get(ref);
+              const cur = snap.exists() ? snap.data() : { solved: {}, revealed: false };
+              const solved = Object.assign({}, cur.solved || {});
+              if (!solved[key]) {
+                solved[key] = entry;
+              }
+              const revealed = Boolean(cur.revealed || isFinal);
+              tx.set(ref, { solved, revealed, updatedAt: fs.serverTimestamp() });
+            });
+          } else {
+            readLocalData();
+            if (!appState.teamState.solved[key]) {
+              appState.teamState.solved[key] = entry;
+            }
+            if (isFinal) {
+              appState.teamState.revealed = true;
+            }
+            writeLocalState(appState.teamState);
+            onTeamStateChanged();
+            renderCurrentView();
+          }
+        });
+      }
+
+      async function dbResetTeamProgress() {
+        await enqueueDocWrite('team:state', async () => {
+          if (appState.mode === 'firebase' && fbHandles) {
+            const { db, fs } = fbHandles;
+            try { await fs.deleteDoc(fs.doc(db, 'team', 'state')); } catch (e) {}
+            const plSnap = await fs.getDocs(fs.collection(db, 'players'));
+            for (const d of plSnap.docs) {
+              await fs.deleteDoc(d.ref);
+            }
+            const msgSnap = await fs.getDocs(fs.collection(db, 'msgs'));
+            for (const d of msgSnap.docs) {
+              await fs.deleteDoc(d.ref);
+            }
+          }
+          localStorage.removeItem(LS_KEYS.localState);
+          localStorage.removeItem(LS_KEYS.localPlayers);
+          localStorage.removeItem(LS_KEYS.localMsgs);
+          localStorage.removeItem(LS_KEYS.joined);
+          appState.joinedSession = false;
+          appState.teamState = { solved: {}, revealed: false };
+          appState.players = {};
+          appState.msgs = [];
+          appState.lastSolvedSnapshot = {};
+          appState.revealShownForCurrentTruth = false;
+          if (appState.currentStage !== 0) {
+            leaveCurrentStage(false);
+          }
+          document.getElementById('revealScreen').classList.add('hidden');
+          document.getElementById('prizeModal').classList.add('hidden');
+          if (appState.nick) {
+            appState.joinedSession = true;
+            localStorage.setItem(LS_KEYS.joined, '1');
+            await dbUpdatePlayerStage(0);
+          }
+          renderCurrentView();
+        });
+      }
+
+      /* =====================================================================
+         5. STATE REACTIONS & VIEW ROUTING (READ-ONLY RENDERING)
+         ===================================================================== */
+      function onTeamStateChanged() {
+        const solved = appState.teamState.solved || {};
+
+        // Check if current island was solved by a teammate while inside it
+        if (appState.currentStage >= 1 && appState.currentStage <= 6) {
+          const key = String(appState.currentStage);
+          const wasSolvedBefore = !!appState.lastSolvedSnapshot[key];
+          const nowSolved = solved[key];
+          if (!wasSolvedBefore && nowSolved && nowSolved.by !== appState.nick) {
+            const alertEl = document.getElementById('stageSolvedElsewhereAlert');
+            const textEl = document.getElementById('stageSolvedElsewhereText');
+            textEl.textContent = nowSolved.by + ' اجتازت هذه الجزيرة! عودي إلى الخريطة لتكملي مع الفريق';
+            alertEl.classList.remove('hidden');
+          }
+        }
+
+        appState.lastSolvedSnapshot = Object.assign({}, solved);
+
+        // Reveal screen sync for all connected players simultaneously
+        if (appState.teamState.revealed && !appState.revealShownForCurrentTruth && appState.nick) {
+          appState.revealShownForCurrentTruth = true;
+          showRevealScreen();
+        } else if (!appState.teamState.revealed) {
+          if (appState.revealShownForCurrentTruth) {
+            stopConfetti();
+            document.getElementById('revealScreen').classList.add('hidden');
+          }
+          appState.revealShownForCurrentTruth = false;
+          if (appState.currentStage > 1 && !isIslandUnlocked(appState.currentStage)) {
+            document.getElementById('prizeModal').classList.add('hidden');
+            leaveCurrentStage(false);
+          }
+        }
+      }
+
+      function updateConnectionBanner() {
+        const banner = document.getElementById('connBanner');
+        const textEl = document.getElementById('connText');
+        const retryBtn = document.getElementById('retryConnBtn');
+        banner.classList.remove('hidden', 'error', 'live');
+        retryBtn.classList.add('hidden');
+
+        if (appState.connStatus === 'init') {
+          textEl.textContent = 'جارٍ الاتصال بغرفة الفريق...';
+        } else if (appState.connStatus === 'connected') {
+          banner.classList.add('live');
+          textEl.textContent = 'متصلة باللعب الجماعي المباشر';
+        } else if (appState.connStatus === 'timeout') {
+          banner.classList.add('error');
+          textEl.textContent = 'تعذر الاتصال — تم التفعيل التلقائي للوضع الفردي (الحفظ في هذا الجهاز).';
+          retryBtn.classList.remove('hidden');
+        } else {
+          textEl.textContent = 'الوضع الفردي: التقدم محفوظ في هذا المتصفح (اربطي Firebase من أدوات المنظِّمة للعب الجماعي عن بُعد).';
+        }
+      }
+
+      function isIslandUnlocked(id) {
+        if (id === 1) return true;
+        const solved = appState.teamState.solved || {};
+        return !!solved[String(id - 1)];
+      }
+
+      function renderProgressBar() {
+        const bar = document.getElementById('progressBar');
+        const segs = bar.children;
+        const solved = appState.teamState.solved || {};
+        let firstUnsolvedFound = false;
+        for (let i = 0; i < 6; i++) {
+          const id = i + 1;
+          const seg = segs[i];
+          seg.classList.remove('done', 'active');
+          if (solved[String(id)]) {
+            seg.classList.add('done');
+          } else if (!firstUnsolvedFound && isIslandUnlocked(id)) {
+            seg.classList.add('active');
+            firstUnsolvedFound = true;
+          }
+        }
+      }
+
+      function renderMapScreen() {
+        const solved = appState.teamState.solved || {};
+
+        // Bag slots (4 islands -> letters & symbols)
+        const bagGrid = document.getElementById('bagGrid');
+        bagGrid.innerHTML = '';
+        let collectedCount = 0;
+        for (let i = 0; i < 4; i++) {
+          const isl = ISLANDS[i];
+          const isCollected = !!solved[String(isl.id)];
+          if (isCollected) collectedCount++;
+
+          const slot = document.createElement('div');
+          slot.className = 'bag-slot' + (isCollected ? ' filled' : '');
+
+          if (isCollected) {
+            const letterEl = document.createElement('div');
+            letterEl.className = 'bag-letter';
+            letterEl.textContent = REWARD_LETTERS[isl.letterIdx];
+            slot.appendChild(letterEl);
+            slot.appendChild(createSymbolSVG(isl.symbol, 30));
+          } else {
+            const qEl = document.createElement('div');
+            qEl.className = 'bag-q';
+            qEl.textContent = '؟';
+            slot.appendChild(qEl);
+            const lbl = document.createElement('div');
+            lbl.style.fontSize = '11px';
+            lbl.style.color = 'var(--text-muted)';
+            lbl.textContent = 'الجزيرة ' + isl.id;
+            slot.appendChild(lbl);
+          }
+          bagGrid.appendChild(slot);
+        }
+        document.getElementById('bagCountLabel').textContent = collectedCount + ' / 4';
+
+        // Jar order after Island 5
+        const jarBanner = document.getElementById('mapJarOrder');
+        const jarRow = document.getElementById('mapJarOrderRow');
+        if (solved['5']) {
+          jarBanner.classList.remove('hidden');
+          jarRow.innerHTML = '';
+          TARGET_SYMBOL_ORDER.forEach((sym, idx) => {
+            const item = document.createElement('div');
+            item.className = 'jar-order-item';
+            const num = document.createElement('span');
+            num.textContent = String(idx + 1);
+            num.style.color = 'var(--accent)';
+            item.appendChild(num);
+            item.appendChild(createSymbolSVG(sym, 26));
+            const nm = document.createElement('span');
+            nm.textContent = SYMBOLS_META[sym].name;
+            item.appendChild(nm);
+            jarRow.appendChild(item);
+          });
+        } else {
+          jarBanner.classList.add('hidden');
+        }
+
+        // Islands list
+        const listEl = document.getElementById('islandsList');
+        listEl.innerHTML = '';
+        ISLANDS.forEach((isl) => {
+          const solveInfo = solved[String(isl.id)];
+          const unlocked = isIslandUnlocked(isl.id);
+
+          const card = document.createElement('div');
+          card.className = 'island-card ' + (solveInfo ? 'solved' : unlocked ? 'unlocked' : 'locked');
+
+          const numBox = document.createElement('div');
+          numBox.className = 'island-num';
+          numBox.textContent = String(isl.id);
+
+          const info = document.createElement('div');
+          info.className = 'island-info';
+          const title = document.createElement('div');
+          title.className = 'island-name';
+          title.textContent = isl.name;
+          const meta = document.createElement('div');
+          meta.className = 'island-meta';
+
+          if (solveInfo) {
+            meta.textContent = 'اجتازتها ' + solveInfo.by;
+          } else if (unlocked) {
+            meta.textContent = isl.gameTitle + ' — متاحة الآن';
+          } else {
+            meta.textContent = 'مقفلة حتى اجتياز الجزيرة ' + (isl.id - 1);
+          }
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const cta = document.createElement('button');
+          cta.type = 'button';
+          if (solveInfo) {
+            cta.className = 'island-cta replay';
+            cta.textContent = 'أعيدي اللعب';
+            cta.addEventListener('click', () => enterIsland(isl.id));
+          } else if (unlocked) {
+            cta.className = 'island-cta play';
+            cta.textContent = 'العبي الآن';
+            cta.addEventListener('click', () => enterIsland(isl.id));
+          } else {
+            cta.className = 'island-cta locked';
+            cta.textContent = 'مقفلة';
+            cta.disabled = true;
+          }
+
+          card.appendChild(numBox);
+          card.appendChild(info);
+          card.appendChild(cta);
+          listEl.appendChild(card);
+        });
+
+        // Team Board: Players (XSS safe with textContent)
+        const playersListEl = document.getElementById('playersList');
+        playersListEl.innerHTML = '';
+        const playerArr = Object.values(appState.players || {});
+        playerArr.sort((a, b) => (b.at || 0) - (a.at || 0));
+        document.getElementById('playersCountLabel').textContent = playerArr.length + ' متصلة';
+
+        playerArr.forEach((p) => {
+          const chip = document.createElement('div');
+          chip.className = 'player-chip';
+          const dot = document.createElement('span');
+          dot.className = 'player-dot';
+          const txt = document.createElement('span');
+          const stg = Number(p.stage || 0);
+          const stageName = stg >= 1 && stg <= 6 ? ISLANDS[stg - 1].name : 'الخريطة';
+          txt.textContent = (p.nick || 'لاعبة') + ' (' + stageName + ')';
+          chip.appendChild(dot);
+          chip.appendChild(txt);
+          playersListEl.appendChild(chip);
+        });
+
+        // Team Board: Chat messages (last 40, XSS safe with textContent)
+        const chatBox = document.getElementById('chatBox');
+        const wasAtBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 40;
+        chatBox.innerHTML = '';
+        if (!appState.msgs.length) {
+          const empty = document.createElement('div');
+          empty.style.textAlign = 'center';
+          empty.style.fontSize = '13px';
+          empty.style.color = 'var(--text-muted)';
+          empty.textContent = 'لا توجد رسائل بعد. شجّعي صديقاتك!';
+          chatBox.appendChild(empty);
+        } else {
+          appState.msgs.slice(-40).forEach((m) => {
+            const row = document.createElement('div');
+            row.className = 'chat-msg' + (m.sys ? ' sys' : '');
+            if (m.sys) {
+              row.textContent = m.text || '';
+            } else {
+              const nickSpan = document.createElement('span');
+              nickSpan.className = 'chat-nick';
+              nickSpan.textContent = (m.nick || 'لاعبة') + ':';
+              const msgSpan = document.createElement('span');
+              msgSpan.textContent = m.text || '';
+              row.appendChild(nickSpan);
+              row.appendChild(msgSpan);
+            }
+            chatBox.appendChild(row);
+          });
+        }
+        if (wasAtBottom) {
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+      }
+
+      function renderCurrentView() {
+        renderProgressBar();
+
+        const badge = document.getElementById('playerBadge');
+        if (appState.nick) {
+          badge.classList.remove('hidden');
+          badge.textContent = appState.nick;
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const joinScreen = document.getElementById('joinScreen');
+        const mapScreen = document.getElementById('mapScreen');
+        const stageScreen = document.getElementById('stageScreen');
+
+        if (!appState.nick) {
+          joinScreen.classList.remove('hidden');
+          mapScreen.classList.add('hidden');
+          stageScreen.classList.add('hidden');
+          return;
+        }
+
+        joinScreen.classList.add('hidden');
+
+        if (appState.currentStage === 0) {
+          mapScreen.classList.remove('hidden');
+          stageScreen.classList.add('hidden');
+          renderMapScreen();
+        } else {
+          mapScreen.classList.add('hidden');
+          stageScreen.classList.remove('hidden');
+          const skipBtn = document.getElementById('orgStageSkipBtn');
+          if (appState.isOrg) {
+            skipBtn.classList.remove('hidden');
+          } else {
+            skipBtn.classList.add('hidden');
+          }
+        }
+      }
+
+      /* =====================================================================
+         6. STAGE LIFECYCLE, HINTS & PRIZE MODAL
+         ===================================================================== */
+      function enterIsland(islandId) {
+        if (!isIslandUnlocked(islandId)) return;
+        leaveCurrentStage(false);
+        appState.currentStage = islandId;
+        const isl = ISLANDS[islandId - 1];
+
+        document.getElementById('stageIslandName').textContent = isl.name;
+        document.getElementById('stageGameTitle').textContent = isl.gameTitle;
+        document.getElementById('stageStory').textContent = isl.story;
+        document.getElementById('stageInstructions').textContent = isl.instructions;
+        document.getElementById('stageSolvedElsewhereAlert').classList.add('hidden');
+
+        setupHintsAndSkip(isl);
+        renderCurrentView();
+        dbUpdatePlayerStage(islandId);
+
+        const mount = document.getElementById('stageGameMount');
+        mount.innerHTML = '';
+        if (islandId === 1) appState.stageCleanup = mountStage1(mount);
+        else if (islandId === 2) appState.stageCleanup = mountStage2(mount);
+        else if (islandId === 3) appState.stageCleanup = mountStage3(mount);
+        else if (islandId === 4) appState.stageCleanup = mountStage4(mount);
+        else if (islandId === 5) appState.stageCleanup = mountStage5(mount);
+        else if (islandId === 6) appState.stageCleanup = mountStage6(mount);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function leaveCurrentStage(updateDb = true) {
+        if (appState.stageTimers) {
+          clearInterval(appState.stageTimers);
+          appState.stageTimers = null;
+        }
+        if (typeof appState.stageCleanup === 'function') {
+          try { appState.stageCleanup(); } catch (e) {}
+          appState.stageCleanup = null;
+        }
+        appState.currentStage = 0;
+        if (updateDb && appState.nick) {
+          dbUpdatePlayerStage(0);
+        }
+        renderCurrentView();
+      }
+
+      function setupHintsAndSkip(isl) {
+        const h1Btn = document.getElementById('hint1Btn');
+        const h2Btn = document.getElementById('hint2Btn');
+        const h1Box = document.getElementById('hint1Box');
+        const h2Box = document.getElementById('hint2Box');
+        const skipBtn = document.getElementById('playerSkipBtn');
+
+        appState.hint1Open = false;
+        appState.hint2Open = false;
+        h1Box.classList.add('hidden');
+        h2Box.classList.add('hidden');
+        h1Box.textContent = isl.hints[0];
+        h2Box.textContent = isl.hints[1];
+        skipBtn.classList.add('hidden');
+
+        appState.stageEnterTime = Date.now();
+
+        const updateTimers = () => {
+          const elapsed = Math.floor((Date.now() - appState.stageEnterTime) / 1000);
+          const rem1 = Math.max(0, 45 - elapsed);
+          const rem2 = Math.max(0, 120 - elapsed);
+          const remSkip = Math.max(0, 240 - elapsed);
+
+          if (rem1 > 0) {
+            h1Btn.disabled = true;
+            h1Btn.textContent = 'تلميح 1 (' + rem1 + 'ث)';
+          } else {
+            h1Btn.disabled = false;
+            h1Btn.textContent = appState.hint1Open ? 'إخفاء تلميح 1' : 'تلميح 1 جاهز';
+          }
+
+          if (rem2 > 0) {
+            h2Btn.disabled = true;
+            h2Btn.textContent = 'تلميح 2 (' + rem2 + 'ث)';
+          } else {
+            h2Btn.disabled = false;
+            h2Btn.textContent = appState.hint2Open ? 'إخفاء تلميح 2' : 'تلميح 2 جاهز';
+          }
+
+          if (remSkip === 0) {
+            skipBtn.classList.remove('hidden');
+          }
+        };
+
+        updateTimers();
+        appState.stageTimers = setInterval(updateTimers, 500);
+      }
+
+      document.getElementById('hint1Btn').addEventListener('click', () => {
+        appState.hint1Open = !appState.hint1Open;
+        document.getElementById('hint1Box').classList.toggle('hidden', !appState.hint1Open);
+      });
+
+      document.getElementById('hint2Btn').addEventListener('click', () => {
+        appState.hint2Open = !appState.hint2Open;
+        document.getElementById('hint2Box').classList.toggle('hidden', !appState.hint2Open);
+      });
+
+      async function completeIsland(islandId, skipped = false) {
+        const isl = ISLANDS[islandId - 1];
+        const alreadySolved = !!(appState.teamState.solved && appState.teamState.solved[String(islandId)]);
+
+        await dbSolveIsland(islandId, skipped);
+
+        if (!alreadySolved) {
+          if (islandId < 6) {
+            await dbSendMessage(appState.nick + ' اجتازت ' + isl.name + '، وفُتحت الجزيرة التالية للجميع', true);
+          } else {
+            await dbSendMessage(appState.nick + ' فتحت الصندوق الأخير في ' + isl.name + '!', true);
+          }
+        }
+
+        if (islandId === 6) {
+          appState.revealShownForCurrentTruth = true;
+          showRevealScreen();
+        } else {
+          showPrizeModal(isl);
+        }
+      }
+
+      document.getElementById('playerSkipBtn').addEventListener('click', () => {
+        if (appState.currentStage >= 1 && appState.currentStage <= 6) {
+          completeIsland(appState.currentStage, true);
+        }
+      });
+
+      document.getElementById('orgStageSkipBtn').addEventListener('click', () => {
+        if (appState.isOrg && appState.currentStage >= 1 && appState.currentStage <= 6) {
+          completeIsland(appState.currentStage, true);
+        }
+      });
+
+      function showPrizeModal(isl) {
+        const modal = document.getElementById('prizeModal');
+        const title = document.getElementById('prizeTitle');
+        const body = document.getElementById('prizeBody');
+        body.innerHTML = '';
+
+        if (isl.id <= 4) {
+          title.textContent = 'حصلتِ على حرف جديد!';
+          const letterEl = document.createElement('div');
+          letterEl.className = 'prize-big-letter';
+          letterEl.textContent = REWARD_LETTERS[isl.letterIdx];
+          body.appendChild(letterEl);
+
+          const symBox = document.createElement('div');
+          symBox.style.display = 'flex';
+          symBox.style.alignItems = 'center';
+          symBox.style.gap = '8px';
+          symBox.style.padding = '8px 14px';
+          symBox.style.borderRadius = '12px';
+          symBox.style.background = 'var(--surface-2)';
+          symBox.appendChild(createSymbolSVG(isl.symbol, 34));
+          const symName = document.createElement('span');
+          symName.style.fontWeight = '800';
+          symName.textContent = SYMBOLS_META[isl.symbol].name;
+          symBox.appendChild(symName);
+          body.appendChild(symBox);
+
+          const note = document.createElement('p');
+          note.style.margin = '4px 0 0';
+          note.style.fontWeight = '700';
+          note.textContent = 'احفظي الرمز، ستحتاجينه لاحقًا';
+          body.appendChild(note);
+        } else if (isl.id === 5) {
+          title.textContent = 'انكشف ترتيب الجِرار!';
+          const sub = document.createElement('p');
+          sub.style.margin = '0';
+          sub.style.color = 'var(--text-muted)';
+          sub.textContent = 'الترتيب الصحيح من اليمين إلى اليسار (1 إلى 4):';
+          body.appendChild(sub);
+
+          const row = document.createElement('div');
+          row.className = 'jar-order-row';
+          row.style.width = '100%';
+          TARGET_SYMBOL_ORDER.forEach((sym, idx) => {
+            const cell = document.createElement('div');
+            cell.className = 'jar-order-item';
+            const n = document.createElement('span');
+            n.textContent = String(idx + 1);
+            n.style.color = 'var(--accent)';
+            cell.appendChild(n);
+            cell.appendChild(createSymbolSVG(sym, 28));
+            const sn = document.createElement('span');
+            sn.textContent = SYMBOLS_META[sym].name;
+            cell.appendChild(sn);
+            row.appendChild(cell);
+          });
+          body.appendChild(row);
+
+          const tip = document.createElement('p');
+          tip.style.margin = '4px 0 0';
+          tip.style.fontWeight = '700';
+          tip.textContent = 'أصبح الصندوق الأخير في الجزيرة 6 جاهزًا للفتح!';
+          body.appendChild(tip);
+        }
+
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('closePrizeBtn').addEventListener('click', () => {
+        document.getElementById('prizeModal').classList.add('hidden');
+        leaveCurrentStage(true);
+      });
+
+      /* =====================================================================
+         7. STAGE 1: ATTIC DARK ROOM (SVG + FLASHLIGHT)
+         ===================================================================== */
+      function mountStage1(mount) {
+        const hiddenItems = [
+          { id: 'compass', label: 'بوصلة', cx: 295, cy: 52 },
+          { id: 'hourglass', label: 'ساعة رملية', cx: 192, cy: 145 },
+          { id: 'cup', label: 'فنجان مقلوب', cx: 142, cy: 158 },
+          { id: 'frame', label: 'إطار صورة فارغ', cx: 98, cy: 96 },
+          { id: 'key', label: 'مفتاح نحاسي', cx: 315, cy: 235 },
+          { id: 'feather', label: 'ريشة', cx: 112, cy: 262 }
+        ];
+        const found = new Set();
+
+        const wrap = document.createElement('div');
+        wrap.className = 'attic-wrap';
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 360 290');
+        svg.setAttribute('class', 'attic-svg');
+        svg.innerHTML = `
+          <!-- Attic walls & sloped ceiling -->
+          <rect width="360" height="290" fill="#4f3729"/>
+          <polygon points="0,0 180,0 0,68" fill="#3b271c"/>
+          <polygon points="360,0 180,0 360,68" fill="#3b271c"/>
+          <!-- Floor -->
+          <rect x="0" y="212" width="360" height="78" fill="#68452e"/>
+          <line x1="0" y1="234" x2="360" y2="234" stroke="#4f3220" stroke-width="1.5"/>
+          <line x1="0" y1="260" x2="360" y2="260" stroke="#4f3220" stroke-width="1.5"/>
+          <!-- Window -->
+          <rect x="26" y="48" width="44" height="58" rx="4" fill="#231914" stroke="#8b5d3b" stroke-width="4"/>
+          <circle cx="42" cy="68" r="6" fill="#f2b84b" opacity="0.8"/>
+          <circle cx="56" cy="82" r="2" fill="#fbf3e4"/>
+          <line x1="48" y1="48" x2="48" y2="106" stroke="#8b5d3b" stroke-width="3"/>
+          <line x1="26" y1="77" x2="70" y2="77" stroke="#8b5d3b" stroke-width="3"/>
+          <!-- Shelves & books -->
+          <rect x="215" y="64" width="108" height="8" rx="2" fill="#8b5d3b"/>
+          <rect x="224" y="38" width="11" height="26" rx="1" fill="#c4502b"/>
+          <rect x="236" y="42" width="10" height="22" rx="1" fill="#f2b84b"/>
+          <rect x="247" y="36" width="12" height="28" rx="1" fill="#2f7a55"/>
+          <rect x="215" y="122" width="108" height="8" rx="2" fill="#8b5d3b"/>
+          <rect x="230" y="98" width="13" height="24" rx="1" fill="#d9653b"/>
+          <rect x="245" y="102" width="11" height="20" rx="1" fill="#7d5ba6"/>
+          <!-- Rug -->
+          <ellipse cx="176" cy="252" rx="84" ry="22" fill="#9c3f22" stroke="#f2b84b" stroke-width="3"/>
+          <ellipse cx="176" cy="252" rx="64" ry="14" fill="none" stroke="#e3b23c" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <!-- Table & Candle -->
+          <rect x="122" y="166" width="96" height="10" rx="3" fill="#8b5d3b"/>
+          <rect x="132" y="176" width="8" height="44" fill="#6b4428"/>
+          <rect x="200" y="176" width="8" height="44" fill="#6b4428"/>
+          <rect x="166" y="144" width="10" height="22" rx="2" fill="#fbf3e4"/>
+          <path d="M171 131 C175 137 175 142 171 144 C167 142 167 137 171 131 Z" fill="#f2b84b"/>
+          <!-- Potted plant -->
+          <polygon points="36,228 62,228 57,252 41,252" fill="#c4502b"/>
+          <path d="M49 228 C44 210 34 205 32 195 C42 200 47 212 49 228 Z" fill="#2f7a55"/>
+          <path d="M49 228 C52 206 62 200 66 192 C65 204 56 214 49 228 Z" fill="#3f8f5a"/>
+          <path d="M49 228 C48 205 49 194 49 186 C54 198 53 212 49 228 Z" fill="#2f7a55"/>
+          <!-- Boxes -->
+          <rect x="258" y="182" width="46" height="42" rx="3" fill="#9e6b3f" stroke="#5e3a1f" stroke-width="2"/>
+          <line x1="258" y1="203" x2="304" y2="203" stroke="#5e3a1f" stroke-width="2"/>
+          <rect x="268" y="152" width="32" height="30" rx="3" fill="#b07c4b" stroke="#5e3a1f" stroke-width="2"/>
+
+          <!-- Hidden Item 1: Compass on top shelf (295, 52) -->
+          <g class="attic-item" data-item="compass">
+            <circle cx="295" cy="52" r="11" fill="#f2b84b" stroke="#6f4528" stroke-width="2"/>
+            <circle cx="295" cy="52" r="7" fill="#fffaf0"/>
+            <polygon points="295,46 297,52 295,58 293,52" fill="#c4502b"/>
+            <circle class="attic-found-ring" cx="295" cy="52" r="16" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <circle class="attic-hit" cx="295" cy="52" r="24" fill="transparent"/>
+          </g>
+
+          <!-- Hidden Item 2: Hourglass on table (192, 145) -->
+          <g class="attic-item" data-item="hourglass">
+            <rect x="184" y="132" width="16" height="3" rx="1" fill="#8b5d3b"/>
+            <rect x="184" y="163" width="16" height="3" rx="1" fill="#8b5d3b"/>
+            <polygon points="185,135 199,135 192,149" fill="#f4e6cb" stroke="#b57440" stroke-width="1.5"/>
+            <polygon points="192,149 199,163 185,163" fill="#f2b84b" stroke="#b57440" stroke-width="1.5"/>
+            <circle class="attic-found-ring" cx="192" cy="149" r="18" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <circle class="attic-hit" cx="192" cy="149" r="24" fill="transparent"/>
+          </g>
+
+          <!-- Hidden Item 3: Upside-down cup on table (142, 158) -->
+          <g class="attic-item" data-item="cup">
+            <path d="M133 166 L136 151 L148 151 L151 166 Z" fill="#fbf3e4" stroke="#8b5d3b" stroke-width="1.8"/>
+            <path d="M149 155 C155 155 155 162 150 162" fill="none" stroke="#8b5d3b" stroke-width="1.8"/>
+            <circle class="attic-found-ring" cx="142" cy="158" r="16" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <circle class="attic-hit" cx="142" cy="158" r="24" fill="transparent"/>
+          </g>
+
+          <!-- Hidden Item 4: Empty picture frame on wall (98, 96) -->
+          <g class="attic-item" data-item="frame">
+            <rect x="80" y="74" width="36" height="44" rx="3" fill="#f7ebd4" stroke="#d49622" stroke-width="5"/>
+            <text class="attic-frame-letter" id="atticFrameLetter" x="98" y="96"></text>
+            <circle class="attic-found-ring" cx="98" cy="96" r="26" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <rect class="attic-hit" x="74" y="68" width="48" height="56" fill="transparent"/>
+          </g>
+
+          <!-- Hidden Item 5: Brass key behind box (315, 235) -->
+          <g class="attic-item" data-item="key">
+            <circle cx="315" cy="227" r="6" fill="none" stroke="#f2b84b" stroke-width="3"/>
+            <line x1="315" y1="233" x2="315" y2="249" stroke="#f2b84b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="315" y1="243" x2="322" y2="243" stroke="#f2b84b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="315" y1="248" x2="320" y2="248" stroke="#f2b84b" stroke-width="3" stroke-linecap="round"/>
+            <circle class="attic-found-ring" cx="315" cy="238" r="17" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <circle class="attic-hit" cx="315" cy="238" r="25" fill="transparent"/>
+          </g>
+
+          <!-- Hidden Item 6: Feather on edge of rug (112, 262) -->
+          <g class="attic-item" data-item="feather">
+            <path d="M98 268 C105 256 116 254 126 256 C121 264 112 268 98 268 Z" fill="#e3b23c" stroke="#6f4528" stroke-width="1.5"/>
+            <line x1="94" y1="270" x2="122" y2="257" stroke="#fbf3e4" stroke-width="1.5" stroke-linecap="round"/>
+            <circle class="attic-found-ring" cx="112" cy="262" r="18" fill="none" stroke="#45a071" stroke-width="2.5"/>
+            <circle class="attic-hit" cx="112" cy="262" r="25" fill="transparent"/>
+          </g>
+        `;
+
+        svg.querySelector('#atticFrameLetter').textContent = REWARD_LETTERS[0];
+
+        const darkOverlay = document.createElement('div');
+        darkOverlay.className = 'attic-dark';
+
+        wrap.appendChild(svg);
+        wrap.appendChild(darkOverlay);
+        mount.appendChild(wrap);
+
+        const list = document.createElement('div');
+        list.className = 'items-checklist';
+        const pillMap = {};
+        hiddenItems.forEach((it) => {
+          const pill = document.createElement('div');
+          pill.className = 'item-pill';
+          const lbl = document.createElement('span');
+          lbl.textContent = it.label;
+          const mark = document.createElement('span');
+          mark.textContent = '؟';
+          pill.appendChild(lbl);
+          pill.appendChild(mark);
+          list.appendChild(pill);
+          pillMap[it.id] = { pill, mark };
+        });
+        mount.appendChild(list);
+
+        function updateFlashlight(clientX, clientY) {
+          const rect = wrap.getBoundingClientRect();
+          const px = clientX - rect.left;
+          const py = clientY - rect.top;
+          wrap.style.setProperty('--fx', px + 'px');
+          wrap.style.setProperty('--fy', py + 'px');
+          return {
+            svgX: (px / rect.width) * 360,
+            svgY: (py / rect.height) * 290
+          };
+        }
+
+        function markFound(id) {
+          if (found.has(id)) return;
+          found.add(id);
+          const group = svg.querySelector('.attic-item[data-item="' + id + '"]');
+          if (group) group.classList.add('found');
+          if (pillMap[id]) {
+            pillMap[id].pill.classList.add('found');
+            pillMap[id].mark.textContent = 'تم';
+          }
+          if (found.size === hiddenItems.length) {
+            wrap.classList.add('lit');
+            setTimeout(() => {
+              if (appState.currentStage === 1) completeIsland(1, false);
+            }, 1400);
+          }
+        }
+
+        function checkProximity(svgX, svgY) {
+          for (const it of hiddenItems) {
+            const dx = svgX - it.cx;
+            const dy = svgY - it.cy;
+            if (Math.hypot(dx, dy) <= 24) {
+              markFound(it.id);
+            }
+          }
+        }
+
+        wrap.addEventListener('pointerdown', (e) => {
+          const pos = updateFlashlight(e.clientX, e.clientY);
+          const hitGroup = e.target.closest ? e.target.closest('.attic-item') : null;
+          if (hitGroup) {
+            markFound(hitGroup.getAttribute('data-item'));
+          } else {
+            checkProximity(pos.svgX, pos.svgY);
+          }
+        });
+
+        wrap.addEventListener('pointermove', (e) => {
+          updateFlashlight(e.clientX, e.clientY);
+        });
+
+        return () => {};
+      }
+
+      /* =====================================================================
+         8. STAGE 2: MEMORY BELLS (WEB AUDIO TRIANGLE + 6 ROUNDS)
+         ===================================================================== */
+      function mountStage2(mount) {
+        const bellsConfig = [
+          { color: '#3f8f5a', freq: 392, name: 'الأخضر' },
+          { color: '#e3b23c', freq: 494, name: 'الأصفر' },
+          { color: '#d9653b', freq: 587, name: 'البرتقالي' },
+          { color: '#7d5ba6', freq: 698, name: 'البنفسجي' }
+        ];
+        const TOTAL_ROUNDS = 6;
+
+        let audioCtx = null;
+        let round = 1;
+        let sequence = [];
+        let playerIdx = 0;
+        let acceptingInput = false;
+        let destroyed = false;
+        let pendingTimers = [];
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        }
+
+        function playTone(freq, durationMs = 340, type = 'triangle') {
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.28, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + durationMs / 1000 + 0.02);
+          } catch (e) {}
+        }
+
+        const stage = document.createElement('div');
+        stage.className = 'bells-stage';
+
+        const statusBar = document.createElement('div');
+        statusBar.className = 'bells-status';
+        const roundLbl = document.createElement('span');
+        roundLbl.textContent = 'الجولة 1 من 6';
+        const msgLbl = document.createElement('span');
+        msgLbl.textContent = 'اضغطي «ابدئي» لتشغيل الصوت';
+        statusBar.appendChild(roundLbl);
+        statusBar.appendChild(msgLbl);
+
+        const startBtn = document.createElement('button');
+        startBtn.type = 'button';
+        startBtn.className = 'btn btn-primary btn-full';
+        startBtn.textContent = 'ابدئي';
+
+        const grid = document.createElement('div');
+        grid.className = 'bells-grid';
+
+        const bellEls = bellsConfig.map((cfg, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bell-btn';
+          btn.style.backgroundColor = cfg.color;
+          btn.disabled = true;
+          btn.setAttribute('aria-label', 'جرس ' + cfg.name);
+          btn.innerHTML =
+            '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>' +
+            '<path d="M13.73 21a2 2 0 0 1-3.46 0"/>' +
+            '</svg>';
+          const lbl = document.createElement('span');
+          lbl.textContent = cfg.name;
+          btn.appendChild(lbl);
+          btn.addEventListener('click', () => handleBellTap(idx));
+          grid.appendChild(btn);
+          return btn;
+        });
+
+        const winLetter = document.createElement('div');
+        winLetter.className = 'bells-win-letter';
+        winLetter.textContent = REWARD_LETTERS[1];
+        grid.appendChild(winLetter);
+
+        stage.appendChild(statusBar);
+        stage.appendChild(startBtn);
+        stage.appendChild(grid);
+        mount.appendChild(stage);
+
+        function schedule(fn, ms) {
+          const id = setTimeout(() => {
+            if (!destroyed) fn();
+          }, ms);
+          pendingTimers.push(id);
+        }
+
+        function flashBell(idx, durMs) {
+          const el = bellEls[idx];
+          el.classList.add('lit');
+          playTone(bellsConfig[idx].freq, durMs, 'triangle');
+          schedule(() => el.classList.remove('lit'), durMs);
+        }
+
+        function extendSequenceToRound(r) {
+          while (sequence.length < r) {
+            sequence.push(Math.floor(Math.random() * 4));
+          }
+        }
+
+        function playSequence() {
+          acceptingInput = false;
+          bellEls.forEach((b) => { b.disabled = true; });
+          roundLbl.textContent = 'الجولة ' + round + ' من ' + TOTAL_ROUNDS;
+          msgLbl.textContent = 'استمعي وراقبي...';
+
+          const stepMs = Math.max(380, 680 - (round - 1) * 52);
+          const toneMs = Math.max(220, 410 - (round - 1) * 32);
+
+          sequence.forEach((bellIdx, i) => {
+            schedule(() => {
+              flashBell(bellIdx, toneMs);
+            }, 350 + i * stepMs);
+          });
+
+          schedule(() => {
+            acceptingInput = true;
+            playerIdx = 0;
+            bellEls.forEach((b) => { b.disabled = false; });
+            msgLbl.textContent = 'دوركِ الآن!';
+          }, 350 + sequence.length * stepMs + 120);
+        }
+
+        function handleBellTap(idx) {
+          if (!acceptingInput || destroyed) return;
+          ensureAudio();
+          flashBell(idx, 240);
+
+          if (idx === sequence[playerIdx]) {
+            playerIdx++;
+            if (playerIdx >= sequence.length) {
+              acceptingInput = false;
+              bellEls.forEach((b) => { b.disabled = true; });
+              if (round >= TOTAL_ROUNDS) {
+                msgLbl.textContent = 'مذهل! أتممتِ جميع الجولات!';
+                schedule(() => {
+                  grid.classList.add('won');
+                  schedule(() => {
+                    if (appState.currentStage === 2) completeIsland(2, false);
+                  }, 1350);
+                }, 400);
+              } else {
+                round++;
+                msgLbl.textContent = 'أحسنتِ! إلى الجولة التالية...';
+                extendSequenceToRound(round);
+                schedule(playSequence, 850);
+              }
+            }
+          } else {
+            // Mistake replays ONLY current round
+            acceptingInput = false;
+            bellEls.forEach((b) => { b.disabled = true; });
+            playTone(155, 360, 'triangle');
+            msgLbl.textContent = 'نغمة خاطئة — نعيد الجولة ' + round + ' فقط!';
+            schedule(playSequence, 1000);
+          }
+        }
+
+        startBtn.addEventListener('click', () => {
+          ensureAudio();
+          startBtn.classList.add('hidden');
+          round = 1;
+          sequence = [];
+          extendSequenceToRound(round);
+          playSequence();
+        });
+
+        return () => {
+          destroyed = true;
+          pendingTimers.forEach(clearTimeout);
+          if (audioCtx) {
+            try { audioCtx.close(); } catch (e) {}
+          }
+        };
+      }
+
+      /* =====================================================================
+         9. STAGE 3: FOG MAZE (9x9 SEEDED BACKTRACKER ON CANVAS)
+         ===================================================================== */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function generateMaze(cols, rows, seed) {
+        const rand = mulberry32(seed);
+        const grid = Array.from({ length: rows }, (_, r) =>
+          Array.from({ length: cols }, (_, c) => ({
+            r, c,
+            walls: { top: true, right: true, bottom: true, left: true },
+            genVisited: false
+          }))
+        );
+
+        const stack = [];
+        const start = grid[0][cols - 1]; // Top-right
+        start.genVisited = true;
+        stack.push(start);
+
+        while (stack.length > 0) {
+          const cur = stack[stack.length - 1];
+          const neighbors = [];
+          if (cur.r > 0 && !grid[cur.r - 1][cur.c].genVisited) neighbors.push({ dir: 'top', opp: 'bottom', cell: grid[cur.r - 1][cur.c] });
+          if (cur.c < cols - 1 && !grid[cur.r][cur.c + 1].genVisited) neighbors.push({ dir: 'right', opp: 'left', cell: grid[cur.r][cur.c + 1] });
+          if (cur.r < rows - 1 && !grid[cur.r + 1][cur.c].genVisited) neighbors.push({ dir: 'bottom', opp: 'top', cell: grid[cur.r + 1][cur.c] });
+          if (cur.c > 0 && !grid[cur.r][cur.c - 1].genVisited) neighbors.push({ dir: 'left', opp: 'right', cell: grid[cur.r][cur.c - 1] });
+
+          if (neighbors.length > 0) {
+            const pick = neighbors[Math.floor(rand() * neighbors.length)];
+            cur.walls[pick.dir] = false;
+            pick.cell.walls[pick.opp] = false;
+            pick.cell.genVisited = true;
+            stack.push(pick.cell);
+          } else {
+            stack.pop();
+          }
+        }
+        return grid;
+      }
+
+      function mountStage3(mount) {
+        const COLS = 9;
+        const ROWS = 9;
+        const maze = generateMaze(COLS, ROWS, 2026);
+
+        let player = { c: COLS - 1, r: 0 }; // Top-right
+        const exit = { c: 0, r: ROWS - 1 }; // Bottom-left
+        const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+        visited[player.r][player.c] = true;
+        let steps = 0;
+        let won = false;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'maze-wrap';
+
+        const stats = document.createElement('div');
+        stats.className = 'maze-stats';
+        const stepsEl = document.createElement('span');
+        stepsEl.textContent = 'الخطوات: 0';
+        const posHint = document.createElement('span');
+        posHint.style.color = 'var(--text-muted)';
+        posHint.textContent = 'الهدف: الزاوية السفلى اليسرى';
+        stats.appendChild(stepsEl);
+        stats.appendChild(posHint);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'maze-canvas';
+        const logicalSize = 342;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = logicalSize * dpr;
+        canvas.height = logicalSize * dpr;
+
+        const dpad = document.createElement('div');
+        dpad.className = 'dpad';
+        const btnUp = makeDpadBtn('▲', 'dpad-up', 'أعلى', 0, -1);
+        const btnLeft = makeDpadBtn('◀', 'dpad-left', 'يسار', -1, 0);
+        const btnDown = makeDpadBtn('▼', 'dpad-down', 'أسفل', 0, 1);
+        const btnRight = makeDpadBtn('▶', 'dpad-right', 'يمين', 1, 0);
+        dpad.appendChild(btnUp);
+        dpad.appendChild(btnLeft);
+        dpad.appendChild(btnDown);
+        dpad.appendChild(btnRight);
+
+        wrap.appendChild(stats);
+        wrap.appendChild(canvas);
+        wrap.appendChild(dpad);
+        mount.appendChild(wrap);
+
+        function makeDpadBtn(glyph, cls, aria, dc, dr) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dpad-btn ' + cls;
+          b.textContent = glyph;
+          b.setAttribute('aria-label', aria);
+          b.addEventListener('click', () => movePlayer(dc, dr));
+          return b;
+        }
+
+        function drawMaze() {
+          const ctx = canvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const cellSize = logicalSize / COLS;
+
+          ctx.fillStyle = '#fbf3e4';
+          ctx.fillRect(0, 0, logicalSize, logicalSize);
+
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const x = c * cellSize;
+              const y = r * cellSize;
+              const dist = Math.abs(c - player.c) + Math.abs(r - player.r);
+              const isVisible = won || visited[r][c] || dist <= 1;
+
+              if (isVisible) {
+                ctx.fillStyle = visited[r][c] ? '#f3ddb1' : '#fdf7eb';
+                ctx.fillRect(x, y, cellSize, cellSize);
+
+                // Draw walls
+                const w = maze[r][c].walls;
+                ctx.strokeStyle = '#5c351c';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                if (w.top) { ctx.moveTo(x, y); ctx.lineTo(x + cellSize, y); }
+                if (w.right) { ctx.moveTo(x + cellSize, y); ctx.lineTo(x + cellSize, y + cellSize); }
+                if (w.bottom) { ctx.moveTo(x, y + cellSize); ctx.lineTo(x + cellSize, y + cellSize); }
+                if (w.left) { ctx.moveTo(x, y); ctx.lineTo(x, y + cellSize); }
+                ctx.stroke();
+              } else {
+                // Fog covers unvisited / distant cells
+                ctx.fillStyle = '#2b1d16';
+                ctx.fillRect(x, y, cellSize + 0.5, cellSize + 0.5);
+              }
+            }
+          }
+
+          // Permanent honey glow at exit (bottom-left: c=0, r=8)
+          const ex = (exit.c + 0.5) * cellSize;
+          const ey = (exit.r + 0.5) * cellSize;
+          const grad = ctx.createRadialGradient(ex, ey, 3, ex, ey, cellSize * 0.65);
+          grad.addColorStop(0, 'rgba(242, 184, 75, 0.98)');
+          grad.addColorStop(0.55, 'rgba(242, 184, 75, 0.52)');
+          grad.addColorStop(1, 'rgba(242, 184, 75, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ex, ey, cellSize * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f2b84b';
+          ctx.beginPath();
+          ctx.arc(ex, ey, cellSize * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Player marker
+          const px = (player.c + 0.5) * cellSize;
+          const py = (player.r + 0.5) * cellSize;
+          ctx.fillStyle = '#c4502b';
+          ctx.beginPath();
+          ctx.arc(px, py, cellSize * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fffaf0';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          if (won) {
+            ctx.fillStyle = 'rgba(27, 20, 16, 0.45)';
+            ctx.fillRect(0, 0, logicalSize, logicalSize);
+            ctx.fillStyle = '#f2b84b';
+            ctx.font = '700 84px Lalezar, Tajawal, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(REWARD_LETTERS[2], logicalSize / 2, logicalSize / 2);
+          }
+
+          ctx.restore();
+        }
+
+        function movePlayer(dc, dr) {
+          if (won) return;
+          const cur = maze[player.r][player.c];
+          if (dc === 1 && cur.walls.right) return;
+          if (dc === -1 && cur.walls.left) return;
+          if (dr === -1 && cur.walls.top) return;
+          if (dr === 1 && cur.walls.bottom) return;
+
+          const nc = player.c + dc;
+          const nr = player.r + dr;
+          if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) return;
+
+          player.c = nc;
+          player.r = nr;
+          visited[nr][nc] = true;
+          steps++;
+          stepsEl.textContent = 'الخطوات: ' + steps;
+
+          if (nc === exit.c && nr === exit.r) {
+            won = true;
+            drawMaze();
+            setTimeout(() => {
+              if (appState.currentStage === 3) completeIsland(3, false);
+            }, 1350);
+          } else {
+            drawMaze();
+          }
+        }
+
+        // Swipe on canvas
+        let swipeStart = null;
+        canvas.addEventListener('pointerdown', (e) => {
+          swipeStart = { x: e.clientX, y: e.clientY };
+        });
+        canvas.addEventListener('pointerup', (e) => {
+          if (!swipeStart) return;
+          const dx = e.clientX - swipeStart.x;
+          const dy = e.clientY - swipeStart.y;
+          swipeStart = null;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            movePlayer(dx > 0 ? 1 : -1, 0);
+          } else {
+            movePlayer(0, dy > 0 ? 1 : -1);
+          }
+        });
+
+        function onKeyDown(e) {
+          if (appState.currentStage !== 3) return;
+          if (e.key === 'ArrowUp') { e.preventDefault(); movePlayer(0, -1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); movePlayer(0, 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); movePlayer(-1, 0); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); movePlayer(1, 0); }
+        }
+        window.addEventListener('keydown', onKeyDown);
+
+        drawMaze();
+        return () => {
+          window.removeEventListener('keydown', onKeyDown);
+        };
+      }
+
+      /* =====================================================================
+         10. STAGE 4: MARKET SCALE + ABJAD BOARD
+         ===================================================================== */
+      function mountStage4(mount) {
+        const FRUIT_WEIGHTS = { orange: 5, apple: 15, watermelon: 40 };
+        const rounds = [
+          {
+            label: 'الميزان الأول',
+            rightFruits: ['orange', 'orange'],
+            leftFruits: [],
+            equation: 'برتقالتان = 10'
+          },
+          {
+            label: 'الميزان الثاني',
+            rightFruits: ['apple'],
+            leftFruits: ['orange', 'orange'],
+            equation: 'تفاحة = برتقالتان + 5'
+          },
+          {
+            label: 'الميزان الثالث',
+            rightFruits: ['watermelon'],
+            leftFruits: ['apple', 'apple', 'orange'],
+            equation: 'بطيخة = تفاحتان + برتقالة + 5'
+          }
+        ];
+
+        let scaleIdx = 0;
+        let playerWeights = [];
+        let notes = [];
+        let abjadFrozen = false;
+        let lockTransition = false;
+
+        const container = document.createElement('div');
+        mount.appendChild(container);
+
+        function fruitWeight(arr) {
+          return arr.reduce((s, f) => s + FRUIT_WEIGHTS[f], 0);
+        }
+
+        function fruitSVGString(type, x, y) {
+          if (type === 'orange') {
+            return `<circle cx="${x}" cy="${y}" r="11" fill="#d9653b" stroke="#8d3518" stroke-width="1.5"/>` +
+              `<path d="M${x} ${y - 11} Q${x + 5} ${y - 16} ${x + 8} ${y - 12}" stroke="#2f7a55" stroke-width="2" fill="none"/>`;
+          }
+          if (type === 'apple') {
+            return `<circle cx="${x}" cy="${y}" r="13" fill="#b83227" stroke="#6b1a14" stroke-width="1.5"/>` +
+              `<path d="M${x} ${y - 12} L${x + 1} ${y - 18}" stroke="#5c351c" stroke-width="2"/>` +
+              `<ellipse cx="${x + 5}" cy="${y - 16}" rx="4" ry="2.2" fill="#3f8f5a"/>`;
+          }
+          // watermelon
+          return `<ellipse cx="${x}" cy="${y}" rx="20" ry="15" fill="#2f7a55" stroke="#1b4d34" stroke-width="2"/>` +
+            `<path d="M${x - 10} ${y - 13} Q${x - 6} ${y} ${x - 10} ${y + 13} M${x} ${y - 15} L${x} ${y + 15} M${x + 10} ${y - 13} Q${x + 6} ${y} ${x + 10} ${y + 13}" stroke="#1b4d34" stroke-width="2" fill="none"/>`;
+        }
+
+        function renderScalePhase() {
+          container.innerHTML = '';
+          const cur = rounds[scaleIdx];
+          const rightTotal = fruitWeight(cur.rightFruits);
+          const leftFixed = fruitWeight(cur.leftFruits);
+          const leftPlayer = playerWeights.reduce((a, b) => a + b, 0);
+          const leftTotal = leftFixed + leftPlayer;
+          const diff = rightTotal - leftTotal;
+          const angleDeg = Math.max(-14, Math.min(14, diff * 0.65));
+          const rad = (angleDeg * Math.PI) / 180;
+          const armLen = 96;
+          // Right pan tip (x=180 + armLen*cos, y=66 + armLen*sin)
+          const rx = 180 + armLen * Math.cos(rad);
+          const ry = 66 + armLen * Math.sin(rad);
+          // Left pan tip (x=180 - armLen*cos, y=66 - armLen*sin)
+          const lx = 180 - armLen * Math.cos(rad);
+          const ly = 66 - armLen * Math.sin(rad);
+
+          const header = document.createElement('div');
+          header.style.display = 'flex';
+          header.style.justifyContent = 'space-between';
+          header.style.fontWeight = '800';
+          header.style.marginBottom = '8px';
+          const lbl = document.createElement('span');
+          lbl.textContent = cur.label + ' من 3';
+          const cnt = document.createElement('span');
+          cnt.style.color = 'var(--text-muted)';
+          cnt.textContent = 'الأوزان: ' + playerWeights.length + ' / 8';
+          header.appendChild(lbl);
+          header.appendChild(cnt);
+          container.appendChild(header);
+
+          // SVG Balance Scale
+          const ns = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('viewBox', '0 0 360 215');
+          svg.setAttribute('class', 'scale-svg');
+
+          let rightFruitsMarkup = '';
+          cur.rightFruits.forEach((f, idx) => {
+            const offset = (idx - (cur.rightFruits.length - 1) / 2) * 26;
+            rightFruitsMarkup += fruitSVGString(f, rx + offset, ry + 42);
+          });
+
+          let leftContentsMarkup = '';
+          cur.leftFruits.forEach((f, idx) => {
+            const offset = (idx - (cur.leftFruits.length - 1) / 2) * 24;
+            leftContentsMarkup += fruitSVGString(f, lx + offset, ly + 42);
+          });
+
+          svg.innerHTML = `
+            <!-- Base & Pillar -->
+            <rect x="125" y="186" width="110" height="16" rx="6" fill="#6f4528"/>
+            <rect x="173" y="62" width="14" height="128" rx="4" fill="#8b5d3b"/>
+            <!-- Labels -->
+            <text x="276" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#6c5345">كفة الفواكه</text>
+            <text x="84" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#6c5345">كفة الأوزان</text>
+            <!-- Beam -->
+            <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#b57440" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="180" cy="66" r="9" fill="#f2b84b" stroke="#6f4528" stroke-width="2.5"/>
+            <!-- Right Pan (Fruits) -->
+            <line x1="${rx}" y1="${ry}" x2="${rx - 28}" y2="${ry + 54}" stroke="#8b5d3b" stroke-width="2"/>
+            <line x1="${rx}" y1="${ry}" x2="${rx + 28}" y2="${ry + 54}" stroke="#8b5d3b" stroke-width="2"/>
+            ${rightFruitsMarkup}
+            <path d="M${rx - 36} ${ry + 54} Q${rx} ${ry + 72} ${rx + 36} ${ry + 54} Z" fill="#d49622" stroke="#6f4528" stroke-width="2"/>
+            <!-- Left Pan (Weights) -->
+            <line x1="${lx}" y1="${ly}" x2="${lx - 28}" y2="${ly + 54}" stroke="#8b5d3b" stroke-width="2"/>
+            <line x1="${lx}" y1="${ly}" x2="${lx + 28}" y2="${ly + 54}" stroke="#8b5d3b" stroke-width="2"/>
+            ${leftContentsMarkup}
+            <path d="M${lx - 36} ${ly + 54} Q${lx} ${ly + 72} ${lx + 36} ${ly + 54} Z" fill="#d49622" stroke="#6f4528" stroke-width="2"/>
+            ${leftPlayer > 0 ? `<text x="${lx}" y="${ly + 42}" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1d16" stroke="#fffaf0" stroke-width="3" paint-order="stroke">+${leftPlayer}</text>` : ''}
+          `;
+          container.appendChild(svg);
+
+          // Pan tokens (tap to remove)
+          const panTokens = document.createElement('div');
+          panTokens.className = 'pan-tokens';
+          if (!playerWeights.length) {
+            const emptyHint = document.createElement('span');
+            emptyHint.style.fontSize = '13px';
+            emptyHint.style.color = 'var(--text-muted)';
+            emptyHint.textContent = 'أضيفي الأوزان أدناه (لمس أي وزن هنا يزيله)';
+            panTokens.appendChild(emptyHint);
+          } else {
+            playerWeights.forEach((w, idx) => {
+              const tok = document.createElement('button');
+              tok.type = 'button';
+              tok.className = 'pan-token';
+              tok.textContent = w + ' ×';
+              tok.addEventListener('click', () => {
+                if (lockTransition) return;
+                playerWeights.splice(idx, 1);
+                renderScalePhase();
+              });
+              panTokens.appendChild(tok);
+            });
+          }
+          container.appendChild(panTokens);
+
+          // Metal weight buttons
+          const btns = document.createElement('div');
+          btns.className = 'weight-buttons';
+          [1, 5, 10, 20].forEach((val) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'weight-btn primary';
+            b.textContent = '+' + val;
+            b.disabled = lockTransition || playerWeights.length >= 8;
+            b.addEventListener('click', () => addWeight(val));
+            btns.appendChild(b);
+          });
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'weight-btn';
+          clearBtn.textContent = 'تفريغ';
+          clearBtn.disabled = lockTransition;
+          clearBtn.addEventListener('click', () => {
+            playerWeights = [];
+            renderScalePhase();
+          });
+          btns.appendChild(clearBtn);
+          container.appendChild(btns);
+
+          if (diff === 0) {
+            const ok = document.createElement('div');
+            ok.className = 'feedback-msg ok';
+            ok.style.marginTop = '10px';
+            ok.textContent = 'توازن! سُجلت المعادلة في ملاحظاتك.';
+            container.appendChild(ok);
+          }
+
+          renderNotes();
+        }
+
+        function addWeight(val) {
+          if (lockTransition || playerWeights.length >= 8) return;
+          playerWeights.push(val);
+          const cur = rounds[scaleIdx];
+          const balanced = fruitWeight(cur.rightFruits) === fruitWeight(cur.leftFruits) + playerWeights.reduce((a, b) => a + b, 0);
+          if (balanced) {
+            lockTransition = true;
+            if (!notes.includes(cur.equation)) notes.push(cur.equation);
+            renderScalePhase();
+            setTimeout(() => {
+              lockTransition = false;
+              playerWeights = [];
+              if (scaleIdx < rounds.length - 1) {
+                scaleIdx++;
+                renderScalePhase();
+              } else {
+                renderAbjadPhase();
+              }
+            }, 1150);
+          } else {
+            renderScalePhase();
+          }
+        }
+
+        function renderNotes() {
+          if (!notes.length) return;
+          const box = document.createElement('div');
+          box.className = 'notes-list';
+          const title = document.createElement('div');
+          title.style.color = 'var(--accent)';
+          title.textContent = 'ملاحظاتك:';
+          box.appendChild(title);
+          notes.forEach((n) => {
+            const line = document.createElement('div');
+            line.textContent = '• ' + n;
+            box.appendChild(line);
+          });
+          container.appendChild(box);
+        }
+
+        function renderAbjadPhase() {
+          container.innerHTML = '';
+          renderNotes();
+
+          const prompt = document.createElement('div');
+          prompt.style.marginTop = '12px';
+          prompt.style.fontWeight = '800';
+          prompt.textContent = 'لوحة الأبجد: المسِي الحرف الذي تساوي قيمته وزن البطيخة في حساب الجُمّل.';
+          container.appendChild(prompt);
+
+          const fb = document.createElement('div');
+          fb.className = 'feedback-msg error hidden';
+          fb.style.marginTop = '8px';
+          container.appendChild(fb);
+
+          const grid = document.createElement('div');
+          grid.className = 'abjad-grid';
+          const buttons = [];
+
+          ABJAD_TABLE.forEach((entry) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'abjad-btn';
+            const ch = document.createElement('span');
+            ch.textContent = entry.char;
+            const vl = document.createElement('span');
+            vl.textContent = String(entry.val);
+            btn.appendChild(ch);
+            btn.appendChild(vl);
+            btn.addEventListener('click', () => {
+              if (abjadFrozen) return;
+              if (entry.val === 40) {
+                abjadFrozen = true;
+                btn.classList.add('correct');
+                fb.classList.remove('hidden', 'error');
+                fb.classList.add('ok');
+                fb.textContent = 'صحيح! وزن البطيخة 40.';
+                setTimeout(() => {
+                  if (appState.currentStage === 4) completeIsland(4, false);
+                }, 900);
+              } else {
+                abjadFrozen = true;
+                buttons.forEach((b) => { b.disabled = true; });
+                fb.classList.remove('hidden', 'ok');
+                fb.classList.add('error');
+                fb.textContent = 'قيمة غير صحيحة! تتوقف اللوحة لثانيتين.';
+                setTimeout(() => {
+                  abjadFrozen = false;
+                  buttons.forEach((b) => { b.disabled = false; });
+                  fb.classList.add('hidden');
+                }, 2000);
+              }
+            });
+            buttons.push(btn);
+            grid.appendChild(btn);
+          });
+
+          container.appendChild(grid);
+        }
+
+        renderScalePhase();
+        return () => {};
+      }
+
+      /* =====================================================================
+         11. STAGE 5: JARS LOGIC PUZZLE
+         ===================================================================== */
+      function mountStage5(mount) {
+        const jarSlots = [null, null, null, null]; // Index 0 = Jar 1 (rightmost) .. Index 3 = Jar 4 (leftmost)
+        let selectedSymbol = null;
+
+        const rules = [
+          {
+            text: '1. الصدفة في إحدى الجرتين الطرفيتين.',
+            check: () => {
+              const p = jarSlots.indexOf('shell');
+              return p === 0 || p === 3;
+            }
+          },
+          {
+            text: '2. الورقة في جرة ملاصقة لجرة الصدفة.',
+            check: () => {
+              const s = jarSlots.indexOf('shell');
+              const l = jarSlots.indexOf('leaf');
+              return s !== -1 && l !== -1 && Math.abs(s - l) === 1;
+            }
+          },
+          {
+            text: '3. النجمة ليست في جرة ملاصقة لجرة الورقة.',
+            check: () => {
+              const st = jarSlots.indexOf('star');
+              const l = jarSlots.indexOf('leaf');
+              return st !== -1 && l !== -1 && Math.abs(st - l) !== 1;
+            }
+          },
+          {
+            text: '4. رقم جرة الريشة أصغر من رقم جرة الورقة.',
+            check: () => {
+              const f = jarSlots.indexOf('feather');
+              const l = jarSlots.indexOf('leaf');
+              return f !== -1 && l !== -1 && f < l;
+            }
+          }
+        ];
+
+        let ruleResults = null; // null or boolean[]
+
+        const wrap = document.createElement('div');
+        mount.appendChild(wrap);
+
+        function render() {
+          wrap.innerHTML = '';
+
+          // Jars 1-4 from right to left
+          const jarsRow = document.createElement('div');
+          jarsRow.className = 'jars-row';
+          jarSlots.forEach((sym, idx) => {
+            const jar = document.createElement('button');
+            jar.type = 'button';
+            jar.className = 'jar-slot' + (sym ? ' filled' : '');
+            const num = document.createElement('span');
+            num.className = 'jar-num';
+            num.textContent = 'جرة ' + (idx + 1);
+            jar.appendChild(num);
+
+            if (sym) {
+              jar.appendChild(createSymbolSVG(sym, 38));
+              const nm = document.createElement('span');
+              nm.style.fontSize = '11px';
+              nm.style.fontWeight = '700';
+              nm.textContent = SYMBOLS_META[sym].name;
+              jar.appendChild(nm);
+            } else {
+              const empty = document.createElement('span');
+              empty.style.fontSize = '12px';
+              empty.style.color = 'var(--text-muted)';
+              empty.textContent = 'فارغة';
+              jar.appendChild(empty);
+              const spacer = document.createElement('span');
+              jar.appendChild(spacer);
+            }
+
+            jar.addEventListener('click', () => {
+              ruleResults = null;
+              if (jarSlots[idx]) {
+                // Tapping filled jar empties it
+                jarSlots[idx] = null;
+              } else if (selectedSymbol) {
+                const prev = jarSlots.indexOf(selectedSymbol);
+                if (prev !== -1) jarSlots[prev] = null;
+                jarSlots[idx] = selectedSymbol;
+                selectedSymbol = null;
+              }
+              render();
+            });
+            jarsRow.appendChild(jar);
+          });
+          wrap.appendChild(jarsRow);
+
+          // Symbol choices tray
+          const tray = document.createElement('div');
+          tray.className = 'symbol-tray';
+          ['leaf', 'shell', 'star', 'feather'].forEach((sym) => {
+            const isUsed = jarSlots.includes(sym);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sym-choice' + (selectedSymbol === sym ? ' selected' : '') + (isUsed ? ' used' : '');
+            btn.appendChild(createSymbolSVG(sym, 30));
+            const nm = document.createElement('span');
+            nm.textContent = SYMBOLS_META[sym].name;
+            btn.appendChild(nm);
+            btn.addEventListener('click', () => {
+              if (isUsed) return;
+              selectedSymbol = selectedSymbol === sym ? null : sym;
+              render();
+            });
+            tray.appendChild(btn);
+          });
+          wrap.appendChild(tray);
+
+          // Conditions list
+          const rList = document.createElement('div');
+          rList.className = 'rules-list';
+          rules.forEach((r, idx) => {
+            const item = document.createElement('div');
+            item.className = 'rule-item';
+            if (ruleResults) {
+              item.classList.add(ruleResults[idx] ? 'pass' : 'fail');
+            }
+            item.textContent = r.text;
+            rList.appendChild(item);
+          });
+          wrap.appendChild(rList);
+
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'btn btn-primary btn-full';
+          checkBtn.textContent = 'تحققي من الشروط';
+          checkBtn.addEventListener('click', () => {
+            ruleResults = rules.map((r) => r.check());
+            const allFilled = jarSlots.every((s) => s !== null);
+            const allPass = allFilled && ruleResults.every(Boolean);
+            render();
+            if (allPass) {
+              setTimeout(() => {
+                if (appState.currentStage === 5) completeIsland(5, false);
+              }, 700);
+            }
+          });
+          wrap.appendChild(checkBtn);
+        }
+
+        render();
+        return () => {};
+      }
+
+      /* =====================================================================
+         12. STAGE 6: CYLINDER LOCK CHEST
+         ===================================================================== */
+      function mountStage6(mount) {
+        const symbolChoices = ['leaf', 'shell', 'star', 'feather'];
+        const cylIdx = [0, 1, 2, 3]; // current symbol index per cylinder 1..4
+        const placedLetters = [null, null, null, null]; // islandId (1..4) placed in each slot
+        let selectedBagIsland = null;
+        let errorMsg = '';
+        let shouldShake = false;
+
+        const wrap = document.createElement('div');
+        mount.appendChild(wrap);
+
+        function render() {
+          wrap.innerHTML = '';
+
+          const chest = document.createElement('div');
+          chest.className = 'chest-box' + (shouldShake ? ' shake' : '');
+          shouldShake = false;
+
+          const row = document.createElement('div');
+          row.className = 'cylinders-row';
+
+          for (let i = 0; i < 4; i++) {
+            const col = document.createElement('div');
+            col.className = 'cyl-col';
+
+            const num = document.createElement('div');
+            num.className = 'cyl-idx';
+            num.textContent = String(i + 1);
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'cyl-arrow';
+            upBtn.textContent = '▲';
+            upBtn.setAttribute('aria-label', 'تدوير الأسطوانة ' + (i + 1) + ' لأعلى');
+            upBtn.addEventListener('click', () => {
+              cylIdx[i] = (cylIdx[i] + 1) % 4;
+              errorMsg = '';
+              render();
+            });
+
+            const win = document.createElement('div');
+            win.className = 'cyl-window';
+            win.appendChild(createSymbolSVG(symbolChoices[cylIdx[i]], 36));
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'cyl-arrow';
+            downBtn.textContent = '▼';
+            downBtn.setAttribute('aria-label', 'تدوير الأسطوانة ' + (i + 1) + ' لأسفل');
+            downBtn.addEventListener('click', () => {
+              cylIdx[i] = (cylIdx[i] + 3) % 4;
+              errorMsg = '';
+              render();
+            });
+
+            const lSlot = document.createElement('button');
+            lSlot.type = 'button';
+            lSlot.className = 'letter-slot' + (placedLetters[i] !== null ? ' filled' : '');
+            if (placedLetters[i] !== null) {
+              lSlot.textContent = REWARD_LETTERS[placedLetters[i]];
+            } else {
+              lSlot.textContent = '؟';
+            }
+            lSlot.addEventListener('click', () => {
+              errorMsg = '';
+              if (placedLetters[i] !== null) {
+                placedLetters[i] = null;
+              } else if (selectedBagIsland !== null) {
+                const prev = placedLetters.indexOf(selectedBagIsland);
+                if (prev !== -1) placedLetters[prev] = null;
+                placedLetters[i] = selectedBagIsland;
+                selectedBagIsland = null;
+              }
+              render();
+            });
+
+            col.appendChild(num);
+            col.appendChild(upBtn);
+            col.appendChild(win);
+            col.appendChild(downBtn);
+            col.appendChild(lSlot);
+            row.appendChild(col);
+          }
+
+          chest.appendChild(row);
+          wrap.appendChild(chest);
+
+          // Bag letter-symbol tiles
+          const bagTitle = document.createElement('div');
+          bagTitle.style.marginTop = '12px';
+          bagTitle.style.fontWeight = '800';
+          bagTitle.style.fontSize = '14px';
+          bagTitle.textContent = 'حروف الحقيبة (اختاري حرفًا ثم المسِي خانته):';
+          wrap.appendChild(bagTitle);
+
+          const tiles = document.createElement('div');
+          tiles.className = 'bag-tiles-row';
+          for (let k = 0; k < 4; k++) {
+            const isl = ISLANDS[k];
+            const isUsed = placedLetters.includes(k);
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'bag-tile' + (selectedBagIsland === k ? ' selected' : '') + (isUsed ? ' used' : '');
+            const l = document.createElement('span');
+            l.className = 'bag-letter';
+            l.textContent = REWARD_LETTERS[k];
+            tile.appendChild(l);
+            tile.appendChild(createSymbolSVG(isl.symbol, 28));
+            tile.addEventListener('click', () => {
+              if (isUsed) return;
+              selectedBagIsland = selectedBagIsland === k ? null : k;
+              errorMsg = '';
+              render();
+            });
+            tiles.appendChild(tile);
+          }
+          wrap.appendChild(tiles);
+
+          if (errorMsg) {
+            const err = document.createElement('div');
+            err.className = 'feedback-msg error';
+            err.style.marginTop = '10px';
+            err.textContent = errorMsg;
+            wrap.appendChild(err);
+          }
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'btn btn-accent btn-full';
+          openBtn.style.marginTop = '12px';
+          openBtn.textContent = 'افتحي الصندوق';
+          openBtn.addEventListener('click', verifyChest);
+          wrap.appendChild(openBtn);
+        }
+
+        function verifyChest() {
+          const allLettersPlaced = placedLetters.every((x) => x !== null);
+          const symbolsMatchOrder = TARGET_SYMBOL_ORDER.every((sym, i) => symbolChoices[cylIdx[i]] === sym);
+          const lettersMatchCylSymbols = placedLetters.every((bagIdx, i) => {
+            if (bagIdx === null) return false;
+            const cylSym = symbolChoices[cylIdx[i]];
+            return ISLANDS[bagIdx].symbol === cylSym;
+          });
+
+          if (!allLettersPlaced) {
+            errorMsg = 'ضعي جميع الحروف الأربعة في الخانات أسفل الأسطوانات أولًا.';
+            shouldShake = true;
+            render();
+            return;
+          }
+          if (!symbolsMatchOrder && !lettersMatchCylSymbols) {
+            errorMsg = 'ترتيب الرموز غير صحيح، كما أن الحروف لا تطابق رموزها.';
+            shouldShake = true;
+            render();
+            return;
+          }
+          if (!symbolsMatchOrder) {
+            errorMsg = 'ترتيب الرموز على الأسطوانات غير صحيح! راجعي ترتيب الجرار من اليمين.';
+            shouldShake = true;
+            render();
+            return;
+          }
+          if (!lettersMatchCylSymbols) {
+            errorMsg = 'الحروف لا تطابق الرموز التي فوقها! ضعي فوق كل خانة حرفها المطابق.';
+            shouldShake = true;
+            render();
+            return;
+          }
+
+          completeIsland(6, false);
+        }
+
+        render();
+        return () => {};
+      }
+
+      /* =====================================================================
+         13. REVEAL SCREEN & CANVAS CONFETTI (6 SECONDS, REDUCED MOTION SAFE)
+         ===================================================================== */
+      let confettiRaf = null;
+      let confettiStopTimeout = null;
+
+      function showRevealScreen() {
+        const overlay = document.getElementById('revealScreen');
+        const dropsEl = document.getElementById('revealDrops');
+        const wordEl = document.getElementById('revealWord');
+        const congratsEl = document.getElementById('revealCongrats');
+        const canvas = document.getElementById('confettiCanvas');
+
+        const assembledWord = assembleSecretWord();
+        const chars = Array.from(assembledWord);
+
+        dropsEl.innerHTML = '';
+        wordEl.textContent = assembledWord;
+        wordEl.classList.remove('show');
+        congratsEl.classList.remove('show');
+        overlay.classList.remove('hidden');
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        chars.forEach((ch, idx) => {
+          const span = document.createElement('span');
+          span.className = 'reveal-drop-char';
+          span.style.animationDelay = (idx * 0.42) + 's';
+          span.textContent = ch;
+          dropsEl.appendChild(span);
+        });
+
+        if (reducedMotion) {
+          wordEl.classList.add('show');
+          congratsEl.classList.add('show');
+        } else {
+          setTimeout(() => {
+            wordEl.classList.add('show');
+            congratsEl.classList.add('show');
+          }, 1900);
+          startConfetti(canvas, 6000);
+        }
+      }
+
+      function stopConfetti() {
+        if (confettiRaf) {
+          cancelAnimationFrame(confettiRaf);
+          confettiRaf = null;
+        }
+        if (confettiStopTimeout) {
+          clearTimeout(confettiStopTimeout);
+          confettiStopTimeout = null;
+        }
+      }
+
+      function startConfetti(canvas, durationMs) {
+        stopConfetti();
+        const ctx = canvas.getContext('2d');
+        const w = (canvas.width = window.innerWidth);
+        const h = (canvas.height = window.innerHeight);
+        const colors = ['#f2b84b', '#c4502b', '#45a071', '#fbf3e4', '#e3b23c', '#d9653b', '#7d5ba6'];
+        const pieces = Array.from({ length: 115 }, () => ({
+          x: Math.random() * w,
+          y: -20 - Math.random() * h * 0.5,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 3.8,
+          size: 6 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.14,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const startAt = performance.now();
+        function frame(now) {
+          const elapsed = now - startAt;
+          ctx.clearRect(0, 0, w, h);
+          const alpha = elapsed > durationMs - 1000 ? Math.max(0, (durationMs - elapsed) / 1000) : 1;
+          ctx.globalAlpha = alpha;
+
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > h + 20) {
+              p.y = -15;
+              p.x = Math.random() * w;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+            ctx.restore();
+          }
+
+          if (elapsed < durationMs) {
+            confettiRaf = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            confettiRaf = null;
+          }
+        }
+        confettiRaf = requestAnimationFrame(frame);
+      }
+
+      document.getElementById('revealBackBtn').addEventListener('click', () => {
+        stopConfetti();
+        document.getElementById('revealScreen').classList.add('hidden');
+        leaveCurrentStage(true);
+      });
+
+      /* =====================================================================
+         14. EVENT WIRING: JOIN, CHAT, THEME, ORGANIZER TOOLS
+         ===================================================================== */
+      document.getElementById('joinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('nickInput');
+        const err = document.getElementById('joinError');
+        const name = input.value.trim();
+        if (!name) {
+          err.textContent = 'اكتبي اسمكِ أولًا.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        appState.nick = name.slice(0, 24);
+        localStorage.setItem(LS_KEYS.nick, appState.nick);
+
+        const isFirstJoin = !appState.joinedSession;
+        appState.joinedSession = true;
+        localStorage.setItem(LS_KEYS.joined, '1');
+
+        renderCurrentView();
+        await dbUpdatePlayerStage(0);
+        if (isFirstJoin) {
+          await dbSendMessage(appState.nick + ' صعدت إلى المنطاد', true);
+        }
+        if (appState.teamState.revealed) {
+          appState.revealShownForCurrentTruth = true;
+          showRevealScreen();
+        }
+      });
+
+      document.getElementById('chatForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chatInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = '';
+        await dbSendMessage(txt, false);
+      });
+
+      document.getElementById('backToMapBtn').addEventListener('click', () => leaveCurrentStage(true));
+      document.getElementById('alertReturnMapBtn').addEventListener('click', () => leaveCurrentStage(true));
+      document.getElementById('retryConnBtn').addEventListener('click', () => initDatabase());
+
+      // Theme toggle
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(LS_KEYS.theme, theme);
+        document.getElementById('themeLabel').textContent = theme === 'dark' ? 'نهاري' : 'ليلي';
+      }
+      const savedTheme = localStorage.getItem(LS_KEYS.theme) || 'light';
+      applyTheme(savedTheme);
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      // Organizer modal & two-tap reset
+      let resetArmed = false;
+      let resetArmTimer = null;
+
+      function syncOrgModalUI() {
+        const loginPane = document.getElementById('orgLoginPane');
+        const toolsPane = document.getElementById('orgToolsPane');
+        const resetBtn = document.getElementById('orgResetBtn');
+        resetArmed = false;
+        resetBtn.textContent = 'مسح تقدم الفريق';
+
+        if (appState.isOrg) {
+          loginPane.classList.add('hidden');
+          toolsPane.classList.remove('hidden');
+          const savedFb = localStorage.getItem(LS_KEYS.fbConfig) || '';
+          document.getElementById('fbConfigTextarea').value = savedFb;
+        } else {
+          loginPane.classList.remove('hidden');
+          toolsPane.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('openOrgModalBtn').addEventListener('click', () => {
+        syncOrgModalUI();
+        document.getElementById('orgModal').classList.remove('hidden');
+      });
+
+      document.getElementById('closeOrgModalBtn').addEventListener('click', () => {
+        document.getElementById('orgModal').classList.add('hidden');
+      });
+
+      document.getElementById('orgLoginBtn').addEventListener('click', () => {
+        const pass = document.getElementById('orgPassInput').value.trim();
+        const err = document.getElementById('orgLoginErr');
+        if (pass === ORGANIZER_PASS) {
+          err.classList.add('hidden');
+          appState.isOrg = true;
+          localStorage.setItem(LS_KEYS.org, '1');
+          document.getElementById('orgPassInput').value = '';
+          syncOrgModalUI();
+          renderCurrentView();
+        } else {
+          err.textContent = 'كلمة المرور غير صحيحة.';
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('orgLogoutBtn').addEventListener('click', () => {
+        appState.isOrg = false;
+        localStorage.removeItem(LS_KEYS.org);
+        syncOrgModalUI();
+        renderCurrentView();
+      });
+
+      document.getElementById('orgResetBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('orgResetBtn');
+        if (!resetArmed) {
+          resetArmed = true;
+          btn.textContent = 'اضغطي مرة أخرى لتأكيد مسح التقدم';
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(() => {
+            resetArmed = false;
+            btn.textContent = 'مسح تقدم الفريق';
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetArmTimer);
+        resetArmed = false;
+        btn.disabled = true;
+        btn.textContent = 'جارٍ المسح...';
+        await dbResetTeamProgress();
+        btn.disabled = false;
+        btn.textContent = 'تم المسح بنجاح';
+        setTimeout(() => {
+          btn.textContent = 'مسح تقدم الفريق';
+          document.getElementById('orgModal').classList.add('hidden');
+        }, 700);
+      });
+
+      document.getElementById('saveFbConfigBtn').addEventListener('click', () => {
+        const raw = document.getElementById('fbConfigTextarea').value.trim();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.apiKey || !parsed.projectId) throw new Error('invalid');
+          localStorage.setItem(LS_KEYS.fbConfig, JSON.stringify(parsed));
+          initDatabase();
+        } catch (e) {
+          alert('تأكدي من صحة صيغة JSON واحتوائها على apiKey و projectId.');
+        }
+      });
+
+      document.getElementById('clearFbConfigBtn').addEventListener('click', () => {
+        localStorage.removeItem(LS_KEYS.fbConfig);
+        document.getElementById('fbConfigTextarea').value = '';
+        initDatabase();
+      });
+
+      // Boot
+      if (appState.nick) {
+        document.getElementById('nickInput').value = appState.nick;
+      }
+      initDatabase();
+    })();
+  </script>
+</body>
+</html>
